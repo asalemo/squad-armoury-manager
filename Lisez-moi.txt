@@ -1,4 +1,4 @@
-SQUAD ARMOURY   /   ORDRE DES MODS   /   1.3.0
+SQUAD ARMOURY   /   ORDRE DES MODS   /   1.3.1
 Collections Workshop pour Gladius • Bêta 0.9.9 HF11-HF2
 
 Workshop en direct · Windows 64 bits
@@ -80,7 +80,7 @@ hors ligne, sans compte ni mot de passe. Il ne déclenche aucun téléchargement
 
 • Ancienne version ou Mise à jour — Fermez Gladius, vérifiez les téléchargements
   Steam et relancez « Vérifier ». Si besoin, quittez et rouvrez Steam.
-• Correctif altéré — 70 fichiers témoins répartis sur les douze modules sont
+• Correctif altéré — 94 fichiers témoins répartis sur les douze modules sont
   contrôlés par empreinte. Faites vérifier l’installation par Steam.
 • ACF indisponible, Non confirmé ou Cache incomplet — Vérifiez la bibliothèque
   et attendez la synchronisation du client. L’application de l’ordre est bloquée.
@@ -96,7 +96,7 @@ Dépannage
 • Bibliothèque Steam — Choisissez dans « Dossiers » le répertoire contenant
   steamapps ou le sous-dossier steamapps\workshop\content\489630.
 • Article incomplet — Vérifiez les téléchargements Steam puis cliquez sur
-  « Vérifier ». L’outil vérifie la présence des 8 405 fichiers attendus pour
+  « Vérifier ». L’outil vérifie la présence des 8 429 fichiers attendus pour
   les douze articles de la bêta et un dossier Data non vide pour chaque mod tiers.
   Le contrôle des fichiers ne remplace pas un essai en jeu.
 • Deux dossiers Steam — Une variante du même article est présente dans deux

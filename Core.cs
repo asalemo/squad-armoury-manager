@@ -39,7 +39,7 @@ namespace SquadOrder {
                     }
                 }
             }
-            if(list.Count!=29||list.Select(x=>x.Id).Distinct().Count()!=29||list.Sum(x=>x.Required.Count)!=8405||list.Sum(x=>x.Checks.Count)!=70||list.Sum(x=>x.Digests.Count)!=8405)
+            if(list.Count!=29||list.Select(x=>x.Id).Distinct().Count()!=29||list.Sum(x=>x.Required.Count)!=8429||list.Sum(x=>x.Checks.Count)!=94||list.Sum(x=>x.Digests.Count)!=8429)
                 throw new InvalidDataException("Catalogue incomplet.");
             return list;
         }

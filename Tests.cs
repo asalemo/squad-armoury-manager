@@ -74,6 +74,15 @@ namespace SquadOrder {
             Create(acf,mock(old:extended.First()));
             Expect(!Profiles.Check(env,true).Ready && Profiles.Check(env,false).Ready,"Ancien Compat 17");
             Create(acf,mock());
+            var wild=Catalogue.All.Single(m=>m.Id=="3865828209");
+            Expect(wild.Required.Count==205 && wild.Checks.Keys.Count(k=>k.Contains("MoveBegin")||k.Contains("MoveEnd"))==24,"Wildlands, 24 transitions vérifiées");
+            var wolf=Path.Combine(path(wild.Id),"Data",wild.Checks.Keys.Single(k=>k.Contains("FenrisianWolfMoveBegin")));
+            File.Delete(wolf);
+            Expect(!Profiles.Check(env,false).Ready && !Profiles.Check(env,true).Ready,"Loup incomplet dans les deux collections");
+            Create(wolf);
+            Create(acf,mock(old:wild.Id));
+            Expect(!Profiles.Check(env,false).Ready && !Profiles.Check(env,true).Ready,"Ancien Wildlands détecté");
+            Create(acf,mock());
             var patch=Path.Combine(path(van.Id),"Data",van.Checks.Keys.First());
             Create(patch,"bad");
             Expect(Profiles.Check(env,false).Rows.Any(r=>r.Version=="Correctif altéré"),"Manifeste HF11-HF2 mais correctif absent");
