@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Ordre</AssemblyName>
+    <Version>1.2.3</Version><DebugType>None</DebugType><DebugSymbols>false</DebugSymbols>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UseAppHost>false</UseAppHost>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RestoreSources>$(MSBuildProjectDirectory)</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Core.cs;Detection.cs;SteamVersions.cs;Cli.cs" />
+    <EmbeddedResource Include="build/catalogue.gz" LogicalName="SA.catalogue" />
+  </ItemGroup>
+</Project>

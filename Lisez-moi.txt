@@ -1,0 +1,102 @@
+SQUAD ARMOURY   /   ORDRE DES MODS   /   1.2.3
+Collections Workshop pour Gladius • Bêta 0.9.9 HF11-HF2
+
+Vérifier les fichiers
+---------------------
+Le bouton « Vérifier les fichiers » compare chaque fichier Squad Armoury du
+profil aux empreintes de la publication, dont les trois écrans de Core.
+« Détails » indique les 20 premiers écarts par module. Les mods tiers restent
+contrôlés par les informations locales de Steam. Une version plus récente
+peut légitimement différer. Attendez la fin des téléchargements puis relancez
+ce contrôle. Double-cliquez sur une ligne pour ouvrir sa fiche Workshop.
+Aucun fichier n’est téléchargé, remplacé ou supprimé par ce contrôle.
+
+Avant de rejoindre une partie
+-------------------------------
+1. Choisissez tous la même collection. Connectez-vous à Steam, ouvrez le lien
+   et utilisez « S’abonner à tout ». Attendez la fin des téléchargements.
+2. Fermez Gladius. Décompressez l’archive dans un dossier de votre choix.
+   Gardez cet outil hors du dossier Mods.
+3. Ouvrez « Squad Armoury.exe » puis sélectionnez Officielle ou Étendue.
+   La vérification est automatique. Le bouton « Vérifier » relance la lecture.
+4. Si nécessaire, choisissez « Appliquer l’ordre » et relisez le récapitulatif.
+   La confirmation sauvegarde Gladius.xml puis modifie uniquement les deux
+   paramètres qui gèrent l’ordre et l’activation des mods.
+5. Le premier mod a la priorité maximale. Comparez les éventuels mods en plus
+   avec vos amis. Démarrez ensuite Gladius et vérifiez Extras > Mods.
+
+Officielle · 14 mods
+https://steamcommunity.com/sharedfiles/filedetails/?id=3864714839
+Active onze modules et les trois dépendances de Wildlands. Désactive Compat 17 et les 14 autres compléments identifiés
+dans la collection étendue s’ils sont installés. Conserve les abonnements.
+
+Étendue · 29 mods
+https://steamcommunity.com/sharedfiles/filedetails/?id=3864715067
+Active les onze modules, les 17 compléments et Compat 17 en première position.
+Si un article manque, vérifiez que vous êtes connecté au bon compte et que
+vous avez accès aux articles réservés aux contacts Steam de l’auteur.
+
+Ce qui change
+--------------
+Les deux profils désactivent les copies locales reconnues de Squad Armoury.
+Ils placent les articles choisis en tête de liste. Ils conservent les autres
+mods dans leur ordre relatif, sans modifier leurs fichiers ni leurs abonnements.
+Un avertissement signale les autres mods encore actifs ou détectés sur disque.
+Pour un test strict, désactivez-les dans Gladius si votre groupe ne les utilise pas.
+
+L’outil ne télécharge rien. « Voir sur Steam » et le double-clic sur une ligne
+ouvrent uniquement le lien demandé. Il ne lance jamais Gladius.
+Dans la liste, un tiret indique qu’un article n’est pas actuellement actif.
+
+Vérifier la version avant une partie
+------------------------------------
+Les modules Squad Armoury de référence affichent HF11-HF2. Les mods tiers ont leur propre version. Une fiche Steam peut changer sans modifier le contenu.
+
+Choisissez le même profil et comparez le code de versions dans « Détails ».
+Ce code résume les identifiants de versions des mods sélectionnés. Vérifiez
+aussi l’ordre et les mods hors collection. Le code ne couvre pas les fichiers
+modifiés à la main. Aucun identifiant personnel n’entre dans son calcul.
+
+Le contrôle lit appworkshop_489630.acf dans chaque bibliothèque Steam.
+Il compare l’installation, la référence fournie et la dernière version connue
+du client. Le client peut avoir du retard sur le serveur. L’outil fonctionne
+hors ligne, sans compte ni mot de passe. Il ne force aucun téléchargement.
+
+• Ancienne version ou Mise à jour — Fermez Gladius, vérifiez les téléchargements
+  Steam et relancez « Vérifier ». Si besoin, quittez et rouvrez Steam.
+• Correctif altéré — 71 fichiers témoins répartis sur les douze modules sont
+  contrôlés par empreinte. Faites vérifier l’installation par Steam.
+• ACF indisponible, Non confirmé ou Cache incomplet — Vérifiez la bibliothèque
+  et attendez la synchronisation du client. L’application de l’ordre est bloquée.
+• Plus récente — La version dépasse la référence et correspond au cache Steam.
+  Comparez vos codes. Cette édition ne certifie pas les correctifs futurs.
+
+Dépannage
+----------
+• Fichier introuvable — Si vous n’avez jamais ouvert Gladius, ouvrez-le une
+  première fois et fermez-le pour créer la configuration. Dans « Dossiers »,
+  choisissez Documents\Proxy Studios\Gladius\Configuration\Gladius.xml.
+  Documents peut être redirigé vers OneDrive.
+• Bibliothèque Steam — Choisissez dans « Dossiers » le répertoire contenant
+  steamapps ou le sous-dossier steamapps\workshop\content\489630.
+• Article incomplet — Vérifiez les téléchargements Steam puis cliquez sur
+  « Vérifier ». L’outil vérifie la présence des 8 406 fichiers attendus pour
+  les douze articles de la bêta et un dossier Data non vide pour chaque mod tiers.
+  Le contrôle des fichiers ne remplace pas un essai en jeu.
+• Deux dossiers Steam — Une variante du même article est présente dans deux
+  bibliothèques. Vérifiez la bibliothèque active dans Steam avant de réessayer.
+• Après un abonnement ou une mise à jour, refaites la vérification. La liste
+  des collections est intégrée à cette édition. Elle ne s’actualise pas en ligne.
+• Si le Neutral Pack échoue en français, relevez la ligne PariahFlavor dans
+  Gladius.log. Le contrôle de priorité ne corrige pas les fichiers de ce mod.
+
+Annuler une correction
+-----------------------
+« Restaurer » récupère uniquement les deux réglages de mods de la dernière
+sauvegarde. Attention, l’ancien profil peut rétablir les doublons.
+« Dossiers » permet d’ouvrir les sauvegardes horodatées dans
+Proxy Studios\Gladius\SquadArmoury-Backups\ModOrder.
+Conservez ces sauvegardes sur votre ordinateur. Elles contiennent vos paramètres.
+
+Version Windows non signée, prévue pour Windows 10 et 11 avec .NET Framework 4.8.
+Aucun droit administrateur demandé. Outil communautaire indépendant.

@@ -1,0 +1,31 @@
+SQUAD ARMOURY   /   ORDRE DES MODS   /   CONSOLE 1.2.3 · HF11-HF2
+Contrôle complet en lecture seule : dotnet Ordre.dll extended --integrity
+
+Cette version utilise le runtime .NET 8. Ouvrez un terminal dans le dossier
+décompressé. Les mêmes profils et les mêmes vérifications sont disponibles
+que dans l’interface Windows. Voir aussi les liens et avertissements du guide.
+
+Retour 0 conforme, 1 erreur, 2 ordre à corriger, 3 fichiers ou versions à vérifier,
+4 mods supplémentaires. Comparez le code de versions avant de jouer ensemble.
+
+Vérification seule
+  dotnet Ordre.dll official
+  dotnet Ordre.dll extended
+
+Correction après fermeture du jeu
+  dotnet Ordre.dll official --apply
+  dotnet Ordre.dll extended --apply
+
+Annuler la dernière modification des réglages des mods
+  dotnet Ordre.dll restore --apply
+
+Si nécessaire, ajoutez --config "/chemin/vers/Configuration/Gladius.xml"
+et --steam "/chemin/vers/SteamLibrary". Sous Linux, la configuration native
+est recherchée dans $XDG_CONFIG_HOME/Proxy Studios/Gladius ou
+~/.config/Proxy Studios/Gladius. Pour les environnements émulés, utilisez
+des chemins correspondant au système qui exécute Gladius. En particulier,
+n’écrivez pas de chemins Linux dans un profil Windows de Proton ou de Wine.
+
+La version console a été compilée et testée sous Windows. Les chemins et la
+détection des processus sous Linux et macOS restent à valider sur ces systèmes.
+L’outil ne fournit pas de version du jeu pour ces systèmes.
