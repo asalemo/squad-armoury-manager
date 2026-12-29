@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("Squad Armoury • Ordre des mods")]
 [assembly: AssemblyProduct("Squad Armoury")]
-[assembly: AssemblyVersion("1.3.1.0")]
+[assembly: AssemblyVersion("1.3.2.0")]
 namespace SquadOrder {
     sealed partial class OrderWindow : Form {
         static Color C(string code)=>ColorTranslator.FromHtml("#"+code);
@@ -55,7 +55,7 @@ namespace SquadOrder {
             var top=Band(0,84,Ink,TopBar);
             var accent=new Panel{BackColor=C("CF9F52")};accent.SetBounds(0,0,6,84);top.Controls.Add(accent);
             TextBlock(top,"Squad Armoury",23,6,400,40,19,White,true);
-            TextBlock(top,"Gladius    /    Ordre des mods    /    1.3.1 · HF11-HF2",25,43,373,27,10,C("D3E1E9"));
+            TextBlock(top,"Gladius    /    Ordre des mods    /    1.3.2 · HF11-HF2",25,43,373,27,10,C("D3E1E9"));
             SteamButtons(top);
             collection=Btn(this,"Collection",435,101,125,40,()=>Open(Catalogue.Url(full)),C("30475A"),White,false);
             collection.Anchor=TopRight;

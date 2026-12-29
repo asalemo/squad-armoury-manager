@@ -76,6 +76,13 @@ namespace SquadOrder {
             Create(acf,mock());
             var wild=Catalogue.All.Single(m=>m.Id=="3865828209");
             Expect(wild.Required.Count==205 && wild.Checks.Keys.Count(k=>k.Contains("MoveBegin")||k.Contains("MoveEnd"))==24,"Wildlands, 24 transitions vérifiées");
+            Expect(wild.Checks.Count==45,"Wildlands, contrôle rapide des 20 fichiers modifiés et des 25 témoins précédents");
+            foreach(var suffix in new[]{"SAWLGyrinx.xml","SAWLPsychneuein.xml","SAWLGyrinxHide.dds"}){
+                var packFile=Path.Combine(path(wild.Id),"Data",wild.Checks.Keys.Single(k=>k.EndsWith(suffix)));
+                Create(packFile,"old");
+                Expect(!Profiles.Check(env,false).Ready && !Profiles.Check(env,true).Ready,"Mise à jour incomplète détectée dans les deux collections pour "+suffix);
+                Create(packFile);
+            }
             var wolf=Path.Combine(path(wild.Id),"Data",wild.Checks.Keys.Single(k=>k.Contains("FenrisianWolfMoveBegin")));
             File.Delete(wolf);
             Expect(!Profiles.Check(env,false).Ready && !Profiles.Check(env,true).Ready,"Loup incomplet dans les deux collections");
