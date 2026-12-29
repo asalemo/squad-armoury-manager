@@ -39,7 +39,7 @@ namespace SquadOrder {
                     }
                 }
             }
-            if(list.Count!=29||list.Select(x=>x.Id).Distinct().Count()!=29||list.Sum(x=>x.Required.Count)!=8406||list.Sum(x=>x.Checks.Count)!=71||list.Sum(x=>x.Digests.Count)!=8406)
+            if(list.Count!=29||list.Select(x=>x.Id).Distinct().Count()!=29||list.Sum(x=>x.Required.Count)!=8405||list.Sum(x=>x.Checks.Count)!=70||list.Sum(x=>x.Digests.Count)!=8405)
                 throw new InvalidDataException("Catalogue incomplet.");
             return list;
         }
@@ -117,7 +117,7 @@ namespace SquadOrder {
 
     sealed class Row {
         public Mod Mod;
-        public string Path,Issue;
+        public string Path,Issue; public long InstalledTime;
         public string Version="—",Info="",InstalledId="";
         public int Current;
         public bool Present=>Issue==null;
@@ -289,3 +289,5 @@ namespace SquadOrder {
         }
     }
 }
+
+

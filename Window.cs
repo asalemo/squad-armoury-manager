@@ -11,9 +11,9 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("Squad Armoury • Ordre des mods")]
 [assembly: AssemblyProduct("Squad Armoury")]
-[assembly: AssemblyVersion("1.2.3.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 namespace SquadOrder {
-    sealed class OrderWindow : Form {
+    sealed partial class OrderWindow : Form {
         static Color C(string code)=>ColorTranslator.FromHtml("#"+code);
         static Color Ink=C("162939"), Grey=C("506577"), Green=C("086451"), Ochre=C("8E480D"), White=Color.White, Paper=C("F3F6F7");
         readonly DataGridView table=new DataGridView();
@@ -55,8 +55,9 @@ namespace SquadOrder {
             var top=Band(0,84,Ink,TopBar);
             var accent=new Panel{BackColor=C("CF9F52")};accent.SetBounds(0,0,6,84);top.Controls.Add(accent);
             TextBlock(top,"Squad Armoury",23,6,400,40,19,White,true);
-            TextBlock(top,"Gladius    /    Ordre des mods    /    0.9.9 HF11-HF2",25,43,550,27,10,C("D3E1E9"));
-            collection=Btn(top,"Voir sur Steam",670,23,172,38,()=>Open(Catalogue.Url(full)),C("30475A"),White,false);
+            TextBlock(top,"Gladius    /    Ordre des mods    /    1.3.0 · HF11-HF2",25,43,373,27,10,C("D3E1E9"));
+            SteamButtons(top);
+            collection=Btn(this,"Collection",435,101,125,40,()=>Open(Catalogue.Url(full)),C("30475A"),White,false);
             collection.Anchor=TopRight;
             official=Btn(this,"Officielle   ·   14 mods",24,101,193,40,()=>SelectProfile(false),White,Ink);
             extended=Btn(this,"Étendue   ·   29 mods",225,101,198,40,()=>SelectProfile(true),White,Ink);
@@ -119,8 +120,9 @@ namespace SquadOrder {
         }
         void SelectProfile(bool extendedMode){full=extendedMode;Scan(false);}
         void Busy(bool busy){
+            if(busy){candidates.Clear();download.Enabled=false;download.BackColor=C("DBE5EA");}
             running=busy; UseWaitCursor=busy;
-            foreach(var b in new[]{official,extended,refresh,setup,details,integrity,collection})b.Enabled=!busy;
+            foreach(var b in new[]{official,extended,refresh,setup,details,integrity,collection,online})b.Enabled=!busy;
             if(busy){undo.Enabled=apply.Enabled=false;state.ForeColor=Ink;note.Text="";foot.Text="";}
         }
         protected override void OnFormClosing(FormClosingEventArgs e){if(running)e.Cancel=true;base.OnFormClosing(e);}
@@ -136,7 +138,7 @@ namespace SquadOrder {
                 Display(result,env.Busy());
                 if(deep){foot.Text=summary;if(!result.Ready)note.Text="Consulte « Détails » puis vérifie les téléchargements Steam avant de relancer le contrôle."; }
             }catch(Exception e){
-                Busy(false);state.ForeColor=Ochre;state.Text="Vérification interrompue";note.Text=e.Message;
+                Busy(false);online.Enabled=false;state.ForeColor=Ochre;state.Text="Vérification interrompue";note.Text=e.Message;
                 foot.Text="Ouvre « Dossiers » pour choisir le fichier ou la bibliothèque Steam.";last=e.Message;
             }
         }
@@ -210,3 +212,4 @@ namespace SquadOrder {
 #endif
     }
 }
+

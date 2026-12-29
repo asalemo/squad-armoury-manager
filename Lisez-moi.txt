@@ -1,10 +1,26 @@
-SQUAD ARMOURY   /   ORDRE DES MODS   /   1.2.3
+SQUAD ARMOURY   /   ORDRE DES MODS   /   1.3.0
 Collections Workshop pour Gladius • Bêta 0.9.9 HF11-HF2
+
+Workshop en direct · Windows 64 bits
+-------------------------------------
+Ouvrez Steam, fermez Gladius et choisissez la collection. Cliquez sur
+« Vérifier sur Steam ». Steam peut afficher brièvement votre compte en jeu
+pendant la requête. Le Manager ne démarre pas Gladius.
+Si nécessaire, cliquez sur « Forcer le téléchargement ». Vérifiez la liste
+avant de confirmer. Steam peut suspendre temporairement les autres transferts.
+Le Manager ne modifie aucun abonnement. Il attend la réponse de Steam pour
+chaque article puis relit les versions. En cas de délai dépassé, consultez
+les téléchargements de Steam avant de vérifier de nouveau.
+Les articles non accessibles ou non abonnés ne sont pas téléchargés.
+Une installation endommagée à jour peut nécessiter la vérification de Steam.
+La connexion utilise les deux bibliothèques Steam de votre installation de
+Gladius. Une version différente peut nécessiter une mise à jour du Manager.
+Le contrôle local et le mode console fonctionnent sans cette connexion.
 
 Vérifier les fichiers
 ---------------------
 Le bouton « Vérifier les fichiers » compare chaque fichier Squad Armoury du
-profil aux empreintes de la publication, dont les trois écrans de Core.
+profil aux empreintes de la publication, dont les deux menus de Core.
 « Détails » indique les 20 premiers écarts par module. Les mods tiers restent
 contrôlés par les informations locales de Steam. Une version plus récente
 peut légitimement différer. Attendez la fin des téléchargements puis relancez
@@ -44,8 +60,8 @@ mods dans leur ordre relatif, sans modifier leurs fichiers ni leurs abonnements.
 Un avertissement signale les autres mods encore actifs ou détectés sur disque.
 Pour un test strict, désactivez-les dans Gladius si votre groupe ne les utilise pas.
 
-L’outil ne télécharge rien. « Voir sur Steam » et le double-clic sur une ligne
-ouvrent uniquement le lien demandé. Il ne lance jamais Gladius.
+« Collection » et le double-clic sur une ligne
+ouvrent uniquement le lien demandé. Le Manager ne lance jamais Gladius.
 Dans la liste, un tiret indique qu’un article n’est pas actuellement actif.
 
 Vérifier la version avant une partie
@@ -59,12 +75,12 @@ modifiés à la main. Aucun identifiant personnel n’entre dans son calcul.
 
 Le contrôle lit appworkshop_489630.acf dans chaque bibliothèque Steam.
 Il compare l’installation, la référence fournie et la dernière version connue
-du client. Le client peut avoir du retard sur le serveur. L’outil fonctionne
-hors ligne, sans compte ni mot de passe. Il ne force aucun téléchargement.
+du client. Le client peut avoir du retard sur le serveur. Le contrôle local fonctionne
+hors ligne, sans compte ni mot de passe. Il ne déclenche aucun téléchargement.
 
 • Ancienne version ou Mise à jour — Fermez Gladius, vérifiez les téléchargements
   Steam et relancez « Vérifier ». Si besoin, quittez et rouvrez Steam.
-• Correctif altéré — 71 fichiers témoins répartis sur les douze modules sont
+• Correctif altéré — 70 fichiers témoins répartis sur les douze modules sont
   contrôlés par empreinte. Faites vérifier l’installation par Steam.
 • ACF indisponible, Non confirmé ou Cache incomplet — Vérifiez la bibliothèque
   et attendez la synchronisation du client. L’application de l’ordre est bloquée.
@@ -80,7 +96,7 @@ Dépannage
 • Bibliothèque Steam — Choisissez dans « Dossiers » le répertoire contenant
   steamapps ou le sous-dossier steamapps\workshop\content\489630.
 • Article incomplet — Vérifiez les téléchargements Steam puis cliquez sur
-  « Vérifier ». L’outil vérifie la présence des 8 406 fichiers attendus pour
+  « Vérifier ». L’outil vérifie la présence des 8 405 fichiers attendus pour
   les douze articles de la bêta et un dossier Data non vide pour chaque mod tiers.
   Le contrôle des fichiers ne remplace pas un essai en jeu.
 • Deux dossiers Steam — Une variante du même article est présente dans deux
@@ -100,3 +116,4 @@ Conservez ces sauvegardes sur votre ordinateur. Elles contiennent vos paramètre
 
 Version Windows non signée, prévue pour Windows 10 et 11 avec .NET Framework 4.8.
 Aucun droit administrateur demandé. Outil communautaire indépendant.
+

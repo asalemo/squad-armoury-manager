@@ -1,9 +1,10 @@
-﻿Le fichier build/catalogue.gz contient les identifiants Steam et les chemins relatifs à vérifier pour la bêta 0.9.9 HF11-HF2, les versions Steam et 8 406 empreintes HF11-HF2.
+﻿Le fichier build/catalogue.gz contient les identifiants Steam et les chemins relatifs à vérifier pour la bêta 0.9.9 HF11-HF2, les versions Steam et 8 405 empreintes HF11-HF2.
 Console multiplateforme avec le SDK .NET 8
 dotnet build Ordre.csproj -c Release
 
+Définir GLADIUS avec le dossier racine de Gladius pour la référence locale à Steamworks.NET.dll. Ne pas redistribuer les DLL du jeu.
 Pour l’interface Windows, exécuter dans une invite de commandes développeur Visual Studio avec Roslyn et les références .NET Framework 4.8
-csc /langversion:10 /target:winexe /define:WINDOWS /win32manifest:app.manifest /resource:build/catalogue.gz,SA.catalogue /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:Ordre.exe Core.cs Detection.cs SteamVersions.cs Window.cs
+csc /platform:x64 /r:"%GLADIUS%/Steamworks.NET.dll" /langversion:10 /target:winexe /define:WINDOWS /win32manifest:app.manifest /resource:build/catalogue.gz,SA.catalogue /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:Ordre.exe Core.cs Detection.cs SteamVersions.cs Workshop.cs OnlineWindow.cs Window.cs
 Tests synthétiques sous Windows
-csc /langversion:10 /resource:build/catalogue.gz,SA.catalogue /out:Tests.exe Core.cs Detection.cs SteamVersions.cs Tests.cs
+csc /platform:x64 /r:"%GLADIUS%/Steamworks.NET.dll" /langversion:10 /resource:build/catalogue.gz,SA.catalogue /out:Tests.exe Core.cs Detection.cs SteamVersions.cs Workshop.cs Tests.cs
 Tests.exe

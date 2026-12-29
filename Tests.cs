@@ -78,7 +78,34 @@ namespace SquadOrder {
             Create(patch,"bad");
             Expect(Profiles.Check(env,false).Rows.Any(r=>r.Version=="Correctif altéré"),"Manifeste HF11-HF2 mais correctif absent");
             Create(patch);
+            Create(acf,mock(old:"3864712790"));
+            Expect(!Profiles.Check(env,true).Ready,"Ancien Core refusé après le correctif de chargement");
+            Create(acf,mock());
             var baseline=Profiles.Check(env,true);
+            var candidates=baseline.Rows.Take(4).Select(r=>r.Mod.Id).ToArray();
+            var states=baseline.Rows.ToDictionary(r=>r.Mod.Id,r=>new Revision{Accessible=true,Date=(uint)r.InstalledTime,Flags=13});
+            states[candidates[2]].Accessible=false;
+            var sent=new List<string>();
+            Workshop.Dispatch(baseline,new HashSet<string>(candidates),
+                states,k=>k==candidates[1]?5u:k==candidates[3]?21u:13u,r=>sent.Add(r.Mod.Id));
+            Expect(sent.SequenceEqual(candidates.Take(1)),"Envoi simulé limité aux articles confirmés, visibles et encore obsolètes");
+            var rowProbe=new Row{InstalledTime=20};
+            var rev=new Revision{Accessible=true,Date=20,Flags=5};
+            Expect(!rev.Eligible(rowProbe)&&rev.Status(rowProbe)=="À jour","Version identique ignorée");
+            rev.Date=21;
+            Expect(rev.Eligible(rowProbe),"Serveur plus récent malgré cache inchangé");
+            rev.Flags=21;
+            Expect(!rev.Eligible(rowProbe),"Téléchargement en cours ignoré");
+            rev.Flags=4;
+            Expect(!rev.Eligible(rowProbe),"Aucun abonnement ajouté");
+            rev.Flags=37;rev.Date=20;
+            Expect(rev.Eligible(rowProbe),"Priorisation en attente");
+            rev.Flags=13;
+            Expect(rev.Eligible(rowProbe),"Mise à jour signalée par le client");
+            rev.Accessible=false;
+            Expect(!rev.Eligible(rowProbe),"Article inaccessible exclu");
+            rev.Accessible=true;rowProbe.Issue="Deux dossiers Steam";
+            Expect(!rev.Eligible(rowProbe),"Bibliothèque ambiguë exclue");
             var probe=Profiles.Check(env,true);
             foreach(var m in Catalogue.All.Where(m=>m.Required.Count>0)){
                 File.Delete(Path.Combine(path(m.Id),"Data","tiny.xml"));
@@ -174,3 +201,4 @@ namespace SquadOrder {
         }
     }
 }
+

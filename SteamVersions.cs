@@ -98,7 +98,7 @@ namespace SquadOrder {
             string latest=remote?.Field("latest_manifest"), date=remote?.Field("latest_timeupdated");
             if(!Valid(latest))latest=remote?.Field("manifest");
             if(!Valid(date))date=remote?.Field("timeupdated");
-            row.InstalledId=Valid(id)?id:"";
+            long.TryParse(stamp,out row.InstalledTime);row.InstalledId=Valid(id)?id:"";
             row.Info="Installé : "+(id??"inconnu")+"   •   Référence HF11-HF2 : "+(m.Manifest=="-"?m.Updated.ToString():m.Manifest)+"   •   Cache Steam : "+(latest??"inconnu");
             string problem=null;
             if(doc==null)problem="ACF indisponible";
@@ -123,3 +123,4 @@ namespace SquadOrder {
         }
     }
 }
+
