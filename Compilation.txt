@@ -1,4 +1,4 @@
-﻿Le fichier build/catalogue.gz contient les identifiants Steam et les chemins relatifs à vérifier pour la bêta 0.9.9 T68, les versions Steam et 8 443 empreintes T68.
+﻿Le fichier build/catalogue.gz contient les identifiants Steam et les chemins relatifs à vérifier pour la bêta 0.9.9 T68, les versions Steam et 8 655 empreintes, dont 417 pour Wildlands T74.
 Console multiplateforme avec le SDK .NET 8
 dotnet build Ordre.csproj -c Release
 

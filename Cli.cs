@@ -6,7 +6,7 @@ using System.Text;
 namespace SquadOrder {
     static class Cli {
         static void Help(){
-            Console.WriteLine(@"Squad Armoury • Ordre des mods 1.3 · T68
+            Console.WriteLine(@"Squad Armoury • Ordre des mods 1.3 · Wildlands T74
 dotnet Ordre.dll [official|extended] [--apply | --integrity] [--config fichier] [--steam dossier]
 dotnet Ordre.dll restore [--apply | --integrity] [--config fichier]
 Sans --apply, lecture seule. Officielle 14 mods, étendue 29 mods.

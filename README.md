@@ -2,7 +2,7 @@
 
 [Download for Windows](https://github.com/asalemo/squad-armoury-manager/releases/latest/download/Squad-Armoury-Manager-Windows.zip) · [All downloads and SHA-256 checksums](https://github.com/asalemo/squad-armoury-manager/releases/latest)
 
-This optional community tool checks the Steam Workshop load order for **Gladius**. The interface is in French. Version 1.3.3 checks the eight updated T68 modules, including Frag/Krak switching, vehicle equipment, recruitment and Wildlands, in both collections. Access to the two Steam collections is restricted to friends of their author.
+This optional community tool checks the Steam Workshop load order for **Gladius**. The interface is in French. Version 1.3.4 checks all 417 Wildlands T74 files in both collections. The other modules keep their previous references. Access to the two Steam collections is restricted to friends of their author.
 
 1. Subscribe to one collection in Steam. Wait for downloads to finish and close Gladius.
 2. Extract the Windows ZIP outside the Mods folder. Open **Squad Armoury.exe**. No administrator access is required. The executable is unsigned.
@@ -19,7 +19,7 @@ The initial scan is read-only. Steam handles downloads. Repeat the check after c
 
 [Télécharger pour Windows](https://github.com/asalemo/squad-armoury-manager/releases/latest/download/Squad-Armoury-Manager-Windows.zip) · [Versions et empreintes SHA-256](https://github.com/asalemo/squad-armoury-manager/releases/latest)
 
-Cet utilitaire facultatif vérifie les priorités des mods de **Gladius**. La version 1.3.3 vérifie les huit modules mis à jour pour T68 dans les deux collections, notamment les munitions Frag/Krak, les équipements, le recrutement et Wildlands. Les deux collections Steam restent réservées aux amis de leur auteur.
+Cet utilitaire facultatif vérifie les priorités des mods de **Gladius**. La version 1.3.4 vérifie les 417 fichiers de Wildlands T74 dans les deux collections. Les autres modules gardent leurs références précédentes. Les deux collections Steam restent réservées aux amis de leur auteur.
 
 1. Abonne-toi à une seule collection. Attends la fin des téléchargements Steam et ferme Gladius.
 2. Décompresse le ZIP Windows hors du dossier Mods. Ouvre **Squad Armoury.exe**. Le programme est non signé et ne demande aucun droit administrateur.

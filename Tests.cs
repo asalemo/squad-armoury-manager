@@ -75,9 +75,9 @@ namespace SquadOrder {
             Expect(!Profiles.Check(env,true).Ready && Profiles.Check(env,false).Ready,"Ancien Compat 17");
             Create(acf,mock());
             var wild=Catalogue.All.Single(m=>m.Id=="3865828209");
-            Expect(wild.Required.Count==205 && wild.Checks.Keys.Count(k=>k.Contains("MoveBegin")||k.Contains("MoveEnd"))==24,"Wildlands, 24 transitions vérifiées");
-            Expect(wild.Checks.Count==61,"Wildlands, contrôle rapide T68");
-            foreach(var suffix in new[]{"SAWLGyrinx.xml","SAWLPsychneuein.xml","SAWLGyrinxHide.dds"}){
+            Expect(wild.Required.Count==417 && wild.Checks.Keys.Count(k=>k.Contains("MoveBegin")||k.Contains("MoveEnd"))==46,"Wildlands, 46 transitions vérifiées");
+            Expect(wild.Checks.Count==417,"Wildlands, contrôle intégral T74");
+            foreach(var suffix in new[]{"SAWLGyrinx.xml","SAWLPsychneuein.xml","SAWLGyrinxHide.dds","SAWLKhrave.msh","SAWLRootMind.msh","SAWLRazorwing.msh"}){
                 var packFile=Path.Combine(path(wild.Id),"Data",wild.Checks.Keys.Single(k=>k.EndsWith(suffix)));
                 Create(packFile,"old");
                 Expect(!Profiles.Check(env,false).Ready && !Profiles.Check(env,true).Ready,"Mise à jour incomplète détectée dans les deux collections pour "+suffix);
