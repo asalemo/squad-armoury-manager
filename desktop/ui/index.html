@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Squad Armoury Manager</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 4H40L36 10H6ZM6 14H36V22L21 38L6 22ZM13 19L21 28L29 19Z"/></svg><strong>Squad Armoury</strong><small>Manager 2.0</small><select id="lang" aria-label="Language"></select></header>
+<nav id="tabs"></nav>
+<main>
+<div id="msg" role="status" aria-live="polite"></div>
+<section id="mods">
+<div class="line"><select id="profile" data-label="profile"></select><button id="edit" data-t="edit"></button><button id="link">Steam Workshop ↗</button><button class="primary" id="scan" data-t="scan"></button></div>
+<div class="line"><strong id="summary"></strong><input id="filter" type="search" data-label="filter"></div>
+<div class="scroll"><table><thead><tr><th>#</th><th data-t="item"></th><th data-t="current"></th><th data-t="status"></th><th>Steam</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="line"><button id="deep" data-t="deep"></button><button id="live" data-t="live"></button><button id="download" data-t="force" disabled></button><button id="apply" data-t="apply" class="primary" disabled></button></div>
+</section>
+<section id="multi" hidden><h2 data-t="multi"></h2><p data-t="compareHint"></p><output id="sig">—</output><div class="line"><input id="peer" maxlength="12" data-label="peer"><strong id="match"></strong></div><div id="extras"></div></section>
+<section id="diagnostics" hidden><h2 data-t="conflicts"></h2><p data-t="hint"></p><button id="audit" data-t="deep"></button><div id="clashes"></div><h2 data-t="logs"></h2><button id="read" data-t="read"></button><pre id="log"></pre></section>
+<section id="settings" hidden><h2 data-t="paths"></h2><label>Gladius.xml<input id="config" list="configs"></label><datalist id="configs"></datalist><label><span data-t="roots"></span><textarea rows="3" id="roots"></textarea></label>
+<div class="line"><button id="detect" data-t="detect"></button><button id="remember" data-t="remember"></button></div>
+<h2 data-t="backups"></h2><div class="line"><select id="saves" data-label="backups"></select><button id="restore" data-t="restore" disabled></button></div>
+<h2 data-t="updates"></h2><div class="line"><button id="catalog" data-t="catalog"></button><button id="upgrade" data-t="upgrade"></button><button id="github">GitHub ↗</button></div>
+<label><input type="checkbox" id="auto"><span data-t="auto"></span></label></section>
+</main>
+<footer><span id="bottom"></span><span>GLADIUS &nbsp; / &nbsp; 489630</span></footer>
+<dialog id="modal"><form id="form"><h2 id="title"></h2><div id="body"></div><div class="line"><button type="button" id="cancel" data-t="cancel"></button><button id="accept" class="primary" data-t="confirm"></button></div></form></dialog>
+<script src="lang.js"></script><script src="more.js"></script><script src="main.js"></script></body></html>
