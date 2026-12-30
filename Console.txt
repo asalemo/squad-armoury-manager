@@ -1,4 +1,4 @@
-SQUAD ARMOURY   /   ORDRE DES MODS   /   CONSOLE 1.3.2 · HF11-HF2
+SQUAD ARMOURY   /   ORDRE DES MODS   /   CONSOLE 1.3.3 · T68
 Contrôle complet en lecture seule : dotnet Ordre.dll extended --integrity
 
 Cette version utilise le runtime .NET 8. Ouvrez un terminal dans le dossier

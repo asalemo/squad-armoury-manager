@@ -1,4 +1,4 @@
-﻿Le fichier build/catalogue.gz contient les identifiants Steam et les chemins relatifs à vérifier pour la bêta 0.9.9 HF11-HF2, les versions Steam et 8 429 empreintes HF11-HF2.
+﻿Le fichier build/catalogue.gz contient les identifiants Steam et les chemins relatifs à vérifier pour la bêta 0.9.9 T68, les versions Steam et 8 443 empreintes T68.
 Console multiplateforme avec le SDK .NET 8
 dotnet build Ordre.csproj -c Release
 

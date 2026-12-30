@@ -81,7 +81,7 @@ namespace SquadOrder {
                 }else{
                     errors+=problems.Count;
                     r.Issue=r.Issue??(future?"Hors référence":"Écart de fichiers");
-                    r.Info+="\n    "+problems.Count+" écart(s) avec la référence HF11-HF2"+
+                    r.Info+="\n    "+problems.Count+" écart(s) avec la référence T68"+
                      (future?" · version plus récente, écarts possibles":"")+"\n    "+string.Join("\n    ",problems.Take(20));
                 }
             }
@@ -99,7 +99,7 @@ namespace SquadOrder {
             if(!Valid(latest))latest=remote?.Field("manifest");
             if(!Valid(date))date=remote?.Field("timeupdated");
             long.TryParse(stamp,out row.InstalledTime);row.InstalledId=Valid(id)?id:"";
-            row.Info="Installé : "+(id??"inconnu")+"   •   Référence HF11-HF2 : "+(m.Manifest=="-"?m.Updated.ToString():m.Manifest)+"   •   Cache Steam : "+(latest??"inconnu");
+            row.Info="Installé : "+(id??"inconnu")+"   •   Référence T68 : "+(m.Manifest=="-"?m.Updated.ToString():m.Manifest)+"   •   Cache Steam : "+(latest??"inconnu");
             string problem=null;
             if(doc==null)problem="ACF indisponible";
             else if(!Valid(id)||!Valid(stamp))problem="Non confirmé";
@@ -110,7 +110,7 @@ namespace SquadOrder {
                 else if(last>t || (last==t && latest!=id))problem="Mise à jour";
                 else if(last<t)problem="Cache en retard";
                 else if(t>m.Updated)row.Version="Plus récente";
-                else row.Version=m.Local==null?"Référence":"HF11-HF2";
+                else row.Version=m.Local==null?"Référence":"T68";
             }else problem="Date invalide";
             if(problem==null && row.Issue==null && stamp==m.Updated.ToString()){
                 foreach(var f in m.Checks){

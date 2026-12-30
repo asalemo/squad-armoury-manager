@@ -20,7 +20,7 @@ namespace SquadOrder {
                     int i=0;
                     foreach(var mod in Catalogue.For(full)){
                         i++;
-                        p.Rows.Add(new Row{Mod=mod,InstalledId=mod.Manifest,Version=mod.Local==null?"Référence":"HF11-HF2",Current=full?(i>9?0:i==2?7:i==7?2:i):i});
+                        p.Rows.Add(new Row{Mod=mod,InstalledId=mod.Manifest,Version=mod.Local==null?"Référence":"T68",Current=full?(i>9?0:i==2?7:i==7?2:i):i});
                     }
                     if(full) for(int j=0;j<8;j++)p.Disable.Add("test");
                     form.Display(p,false);

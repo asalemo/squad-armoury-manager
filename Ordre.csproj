@@ -3,7 +3,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <AssemblyName>Ordre</AssemblyName>
-    <Version>1.3.2</Version><DebugType>None</DebugType><DebugSymbols>false</DebugSymbols>
+    <Version>1.3.3</Version><DebugType>None</DebugType><DebugSymbols>false</DebugSymbols>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <UseAppHost>false</UseAppHost>
     <ImplicitUsings>disable</ImplicitUsings>

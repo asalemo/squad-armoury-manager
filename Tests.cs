@@ -67,7 +67,7 @@ namespace SquadOrder {
             Expect(!Profiles.Check(env,true).Ready,"Manifeste tronqué");
             Create(acf,mock(van.Id));
             var hf3=Profiles.Check(env,false);
-            Expect(!hf3.Ready && hf3.Rows.Any(r=>r.Version=="Ancienne version"),"Vanguard HF3 bloqué même si Steam ne connaît pas la HF11-HF2");
+            Expect(!hf3.Ready && hf3.Rows.Any(r=>r.Version=="Ancienne version"),"Vanguard HF3 bloqué même si Steam ne connaît pas la T68");
             Refuses(()=>Profiles.Apply(hf3),"Pas d’écriture si version obsolète");
             Create(acf,mock(pending:extended.Last()));
             Expect(!Profiles.Check(env,true).Ready && Profiles.Check(env,false).Ready,"Mise à jour tierce isolée au profil étendu");
@@ -76,7 +76,7 @@ namespace SquadOrder {
             Create(acf,mock());
             var wild=Catalogue.All.Single(m=>m.Id=="3865828209");
             Expect(wild.Required.Count==205 && wild.Checks.Keys.Count(k=>k.Contains("MoveBegin")||k.Contains("MoveEnd"))==24,"Wildlands, 24 transitions vérifiées");
-            Expect(wild.Checks.Count==45,"Wildlands, contrôle rapide des 20 fichiers modifiés et des 25 témoins précédents");
+            Expect(wild.Checks.Count==61,"Wildlands, contrôle rapide T68");
             foreach(var suffix in new[]{"SAWLGyrinx.xml","SAWLPsychneuein.xml","SAWLGyrinxHide.dds"}){
                 var packFile=Path.Combine(path(wild.Id),"Data",wild.Checks.Keys.Single(k=>k.EndsWith(suffix)));
                 Create(packFile,"old");
@@ -92,7 +92,7 @@ namespace SquadOrder {
             Create(acf,mock());
             var patch=Path.Combine(path(van.Id),"Data",van.Checks.Keys.First());
             Create(patch,"bad");
-            Expect(Profiles.Check(env,false).Rows.Any(r=>r.Version=="Correctif altéré"),"Manifeste HF11-HF2 mais correctif absent");
+            Expect(Profiles.Check(env,false).Rows.Any(r=>r.Version=="Correctif altéré"),"Manifeste T68 mais correctif absent");
             Create(patch);
             Create(acf,mock(old:"3864712790"));
             Expect(!Profiles.Check(env,true).Ready,"Ancien Core refusé après le correctif de chargement");
