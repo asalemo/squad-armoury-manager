@@ -2,7 +2,7 @@
 
 ## Français
 
-Version de test 2.0 avec le catalogue Wildlands T74 du Manager 1.3.4. Linux x64 nécessite GTK 3 et WebKitGTK 4.1. Sur Mac, choisir arm64 pour Apple Silicon ou x86_64 pour Intel. Les archives de test ne sont pas notariées. La présence du Manager ne garantit pas la disponibilité de Gladius pour macOS. Les chemins Windows des préfixes Proton restent protégés contre une réécriture en chemins Unix. Décompresser le dossier complet et garder la bibliothèque Steam à côté du programme. Sous Windows x64, WebView2 doit être présent. Le binaire de test est non signé. Il ne faut rien installer dans les dossiers du jeu.
+Version stable Windows x64 2.0.0 avec le catalogue Wildlands T74 du Manager 1.3.4. Linux x64 nécessite GTK 3 et WebKitGTK 4.1. Sur Mac, choisir arm64 pour Apple Silicon ou x86_64 pour Intel. Les archives de test ne sont pas notariées. La présence du Manager ne garantit pas la disponibilité de Gladius pour macOS. Les chemins Windows des préfixes Proton restent protégés contre une réécriture en chemins Unix. Décompresser le dossier complet et garder la bibliothèque Steam à côté du programme. Sous Windows x64, WebView2 doit être présent. L’exécutable Windows est non signé. Linux et macOS restent en test. Il ne faut rien installer dans les dossiers du jeu.
 
 1. Choisir Officielle (14) ou Étendue (29) et cliquer sur Vérifier l’ordre. Si nécessaire, sélectionner Configuration/Gladius.xml et les dossiers steamapps/workshop/content/489630 dans Réglages. Chaque ligne doit désigner une bibliothèque différente. Les dossiers ne sont mémorisés que sur demande.
 2. Vérifier les fichiers compare les empreintes des douze modules du projet. Les autres mods sont contrôlés par leur dossier Data et leur version Steam. Diagnostic indique les chemins qui se chevauchent dans l’ordre proposé. Un remplacement peut être intentionnel. Les fichiers .patch et .ext ne sont pas analysés sémantiquement. Les alertes des journaux restent sur la machine.
@@ -16,7 +16,7 @@ La détection Linux vise la version native et Steam Deck en mode bureau. Pour un
 
 ## English
 
-Extract all files together. Keep the Steam runtime alongside the application. This is a local test build. Close Gladius before using Steam, applying changes or restoring a backup. Choose Official or Extended, check the order, then verify the files. Review each proposed change before confirming. Settings accepts absolute configuration and Workshop paths. Restoring a backup only restores mod lists. Online checks contact the signed-in Steam client, which may display a game status. Recheck after downloads finish. No subscriptions are changed. Catalogue refresh is optional. This portable build uses manual application updates.
+Extract all files together. Keep the Steam runtime alongside the application. Windows x64 is stable. Linux and macOS are test targets only. Close Gladius before using Steam, applying changes or restoring a backup. Choose Official or Extended, check the order, then verify the files. Review each proposed change before confirming. Settings accepts absolute configuration and Workshop paths. Restoring a backup only restores mod lists. Online checks contact the signed-in Steam client, which may display a game status. Recheck after downloads finish. No subscriptions are changed. Catalogue refresh is optional. This portable build uses manual application updates.
 
 ## Build and verification
 

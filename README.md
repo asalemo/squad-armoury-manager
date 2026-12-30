@@ -1,35 +1,25 @@
-# Squad Armoury Manager
+# Squad Armoury Manager 2.0.0
 
-[Download for Windows](https://github.com/asalemo/squad-armoury-manager/releases/latest/download/Squad-Armoury-Manager-Windows.zip) · [All downloads and SHA-256 checksums](https://github.com/asalemo/squad-armoury-manager/releases/latest)
+[Download for Windows x64](https://github.com/asalemo/squad-armoury-manager/releases/latest/download/Squad-Armoury-Manager-Windows.zip) · [SHA-256](https://github.com/asalemo/squad-armoury-manager/releases/download/v2.0.0/SHA256.txt) · [Previous version 1.3.4](https://github.com/asalemo/squad-armoury-manager/releases/tag/v1.3.4)
 
-This optional community tool checks the Steam Workshop load order for **Gladius**. The interface is in French. Version 1.3.4 checks all 417 Wildlands T74 files in both collections. The other modules keep their previous references. Access to the two Steam collections is restricted to friends of their author.
+This optional tool checks Steam Workshop downloads and corrects mod load order for Gladius. Version 2.0 brings a Rust and Tauri desktop app, ten languages, custom profiles and multiplayer version codes. The T74 catalogue covers 8,655 files, including all 417 Wildlands files. The Manager is public. Both Steam collections remain friends-only.
 
-1. Subscribe to one collection in Steam. Wait for downloads to finish and close Gladius.
-2. Extract the Windows ZIP outside the Mods folder. Open **Squad Armoury.exe**. No administrator access is required. The executable is unsigned.
-3. Choose **Officielle** (14 items) or **Étendue** (29 items). Click **Vérifier sur Steam** to check Workshop versions through the signed-in Steam client.
-4. If updates are available, click **Forcer le téléchargement**. Review the list and confirm. Steam can temporarily pause other transfers. The Manager waits for Steam and checks again. It never changes subscriptions.
-5. Use **Vérifier les fichiers** for a separate offline integrity check of Squad Armoury files.
-6. If needed, choose **Appliquer l’ordre** and confirm. The tool backs up Gladius.xml before changing the enabled mods and their order. **Restaurer** reverses those settings. Compare the version code with your group before multiplayer.
+1. Extract the entire ZIP into a new folder outside Mods. Keep the included Valve Steamworks runtime beside **squad-armoury-manager.exe**. Windows x64 requires WebView2. The executable is unsigned.
+2. Close Gladius and keep Steam signed in. Choose Official (14 items) or Extended (29). Check the order and versions. Steam may briefly show you in game.
+3. Confirm any requested downloads, wait for Steam to finish and check again. The Manager does not subscribe to mods.
+4. Verify files, review the proposed order and confirm before applying. The Manager backs up Gladius.xml first. Restore changes only the two mod lists.
 
-Online checks and priority downloads require the Windows x64 app and compatible Steam libraries from your own Gladius installation. Steam may briefly show you as playing while connected. The Manager never starts Gladius. The .NET console remains offline.
-
-The initial scan is read-only. Steam handles downloads. Repeat the check after changing subscriptions or switching collections. A newer release may differ from this offline catalogue.
+Application updates are manual. Linux and macOS are still in testing. [Build instructions](desktop/README.md) · [Legacy .NET console](https://github.com/asalemo/squad-armoury-manager/releases/tag/v1.3.4)
 
 ## Français
 
-[Télécharger pour Windows](https://github.com/asalemo/squad-armoury-manager/releases/latest/download/Squad-Armoury-Manager-Windows.zip) · [Versions et empreintes SHA-256](https://github.com/asalemo/squad-armoury-manager/releases/latest)
+[Télécharger pour Windows x64](https://github.com/asalemo/squad-armoury-manager/releases/latest/download/Squad-Armoury-Manager-Windows.zip) · [Empreintes SHA-256](https://github.com/asalemo/squad-armoury-manager/releases/download/v2.0.0/SHA256.txt) · [Version précédente 1.3.4](https://github.com/asalemo/squad-armoury-manager/releases/tag/v1.3.4)
 
-Cet utilitaire facultatif vérifie les priorités des mods de **Gladius**. La version 1.3.4 vérifie les 417 fichiers de Wildlands T74 dans les deux collections. Les autres modules gardent leurs références précédentes. Les deux collections Steam restent réservées aux amis de leur auteur.
+Le Manager vérifie les téléchargements Steam et corrige l’ordre des mods de Gladius. La version 2.0 en Rust et Tauri propose dix langues, des profils personnalisés et un code de comparaison pour le multijoueur. Le catalogue T74 couvre 8 655 fichiers, dont les 417 fichiers de Wildlands. Le Manager est public. Les deux collections Steam restent réservées aux amis.
 
-1. Abonne-toi à une seule collection. Attends la fin des téléchargements Steam et ferme Gladius.
-2. Décompresse le ZIP Windows hors du dossier Mods. Ouvre **Squad Armoury.exe**. Le programme est non signé et ne demande aucun droit administrateur.
-3. Choisis **Officielle** (14 articles) ou **Étendue** (29 articles). Clique sur **Vérifier sur Steam** pour interroger le Workshop via ton client Steam connecté.
-4. Si nécessaire, clique sur **Forcer le téléchargement**. Relis la liste et confirme. Steam peut suspendre temporairement les autres transferts. Le Manager attend sa réponse puis vérifie à nouveau les versions. Les abonnements sont conservés.
-5. Utilise **Vérifier les fichiers** pour contrôler séparément le contenu local de Squad Armoury.
-6. Si nécessaire, clique sur **Appliquer l’ordre** et confirme. Le programme sauvegarde Gladius.xml avant de modifier les priorités et les activations. **Restaurer** permet de revenir aux réglages précédents. Compare le code des versions avec tes amis avant de jouer.
+1. Extrais tout le ZIP dans un nouveau dossier hors de Mods. Garde la bibliothèque Steamworks de Valve à côté de **squad-armoury-manager.exe**. Windows x64 nécessite WebView2. L’exécutable est non signé.
+2. Ferme Gladius et laisse Steam connecté. Choisis Officielle (14 articles) ou Étendue (29). Vérifie l’ordre et les versions. Steam peut brièvement afficher un statut en jeu.
+3. Confirme les téléchargements souhaités, attends leur fin puis relance la vérification. Le Manager ne change aucun abonnement.
+4. Vérifie les fichiers et relis l’ordre proposé avant de confirmer. Le Manager sauvegarde Gladius.xml avant toute écriture. La restauration ne modifie que les deux listes de mods.
 
-Les fonctions en ligne nécessitent la version Windows 64 bits et les bibliothèques Steam compatibles de ton installation de Gladius. Steam peut brièvement afficher ton statut en jeu pendant la connexion. Le Manager ne démarre jamais Gladius. La console .NET reste hors ligne.
-
-Le contrôle initial se fait en lecture seule. Steam gère les téléchargements. Relance le contrôle si tu changes de collection ou d’abonnements. Une version plus récente peut différer du catalogue hors ligne.
-
-[Guide Windows](https://github.com/asalemo/squad-armoury-manager/blob/main/Lisez-moi.txt) · [Console .NET 8](https://github.com/asalemo/squad-armoury-manager/blob/main/Console.txt) · [Compilation](https://github.com/asalemo/squad-armoury-manager/blob/main/Compilation.txt)
+Les mises à jour de l’application sont manuelles. Linux et macOS restent en test. [Guide détaillé](desktop/README.md) · [Ancienne console .NET](https://github.com/asalemo/squad-armoury-manager/releases/tag/v1.3.4)
