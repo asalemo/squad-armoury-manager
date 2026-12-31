@@ -37,6 +37,15 @@ jobs:
       - run: python package.py
         env:
           CARGO_BUILD_JOBS: "2"
+      - name: Test extracted macOS archive and 14-item interface
+        if: runner.os == 'macOS'
+        timeout-minutes: 3
+        run: |
+          dest="$(mktemp -d)"
+          unzip -q target/distribution/*.zip -d "$dest"
+          cd "$dest"
+          ./squad-armoury-manager --self-check
+          ./squad-armoury-manager --ui-check
       - uses: actions/upload-artifact@v4
         with:
           name: Manager-${{ matrix.os }}
