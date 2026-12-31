@@ -115,7 +115,7 @@ fn main() {
         }
         let cat = catalog::parse(catalog::EMBED).expect("catalog");
         assert!(cat.iter().map(|m| m.files.len()).sum::<usize>() == 8676);
-        println!("2.0.0 OK {}", cat.len());
+        println!("2.0.1 OK {}", cat.len());
         return;
     }
     if std::env::args().nth(1).as_deref() == Some("--ui-check") {
