@@ -34,6 +34,12 @@ if mac:
  app,=(bundles/'macos').glob("*.app")
  arch=platform.machine()
  prefix="Manager-macOS-"+arch
+ binary=app/"Contents/MacOS"/exe
+ assert (app/"Contents/Frameworks"/lib).is_file()
+ call("install_name_tool","-change","@loader_path/"+lib,"@rpath/"+lib,binary)
+ call("otool","-L",binary)
+ call("codesign","--force","--sign","-",app/"Contents/Frameworks"/lib)
+ call("codesign","--force","--sign","-",app)
  call("codesign","--verify","--deep","--strict",app)
  call("lipo",app/"Contents/MacOS"/exe,"-verify_arch",arch)
  call(app.resolve()/"Contents/MacOS"/exe,"--self-check",timeout=40)
