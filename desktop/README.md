@@ -2,7 +2,7 @@
 
 ## Français
 
-Installez la 2.0.1 une fois pour remplacer le ZIP portable. Le Manager recherche les mises à jour sur GitHub au démarrage et demande confirmation avant chaque installation. Les vérifications se désactivent dans Réglages. Le téléchargement des mods Steam reste indépendant. Le catalogue Visuals T98 couvre les deux collections et 8 676 fichiers.
+Installez la 2.0.1 une fois pour remplacer le ZIP portable. Le Manager recherche les mises à jour sur GitHub au démarrage et demande confirmation avant chaque installation. Les vérifications se désactivent dans Réglages. Le téléchargement des mods Steam reste indépendant. Le catalogue en ligne T100 couvre les deux collections et 10 250 fichiers.
 
 - Windows x64 nécessite WebView2. Ouvrez le programme d’installation EXE.
 - Linux x64 nécessite GTK 3 et WebKitGTK 4.1. Placez l’AppImage dans un dossier accessible en écriture, rendez-la exécutable avec <code>chmod +x Manager-Linux-x64.AppImage</code> et ouvrez-la.
@@ -22,7 +22,7 @@ La détection Linux vise la version native et Steam Deck en mode bureau. Pour un
 
 ## English
 
-Install 2.0.1 once to switch from the portable ZIP. The Manager checks GitHub at startup and asks before installing an update. You can turn off checks in Settings. Steam mod downloads remain separate. This release includes the Visuals T98 catalogue for both collections (8,676 files).
+Install 2.0.1 once to switch from the portable ZIP. The Manager checks GitHub at startup and asks before installing an update. You can turn off checks in Settings. Steam mod downloads remain separate. The online T100 catalogue covers both collections (10,250 files). Select Refresh catalogue before multiplayer.
 
 - Windows x64 requires WebView2. Open the setup EXE.
 - Linux x64 requires GTK 3 and WebKitGTK 4.1. Save the AppImage in a writable folder, mark it executable with <code>chmod +x Manager-Linux-x64.AppImage</code> and open it.

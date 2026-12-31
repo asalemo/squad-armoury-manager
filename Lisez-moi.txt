@@ -1,5 +1,5 @@
 SQUAD ARMOURY   /   ORDRE DES MODS   /   1.3.4
-Collections Workshop pour Gladius • Bêta 0.9.9 T68 + Wildlands T74
+Collections Workshop pour Gladius • Bêta 0.9.9 T100
 
 Workshop en direct · Windows 64 bits
 -------------------------------------
@@ -66,7 +66,7 @@ Dans la liste, un tiret indique qu’un article n’est pas actuellement actif.
 
 Vérifier la version avant une partie
 ------------------------------------
-Les modules Squad Armoury de référence affichent T68, sauf Wildlands qui affiche T74. Les mods tiers ont leur propre version. Une fiche Steam peut changer sans modifier le contenu.
+Le catalogue T100 conserve Bastions T99 et les versions précédentes de Heroes et Interface. Les mods tiers ont leur propre version. Une fiche Steam peut changer sans modifier le contenu.
 
 Choisissez le même profil et comparez le code de versions dans « Détails ».
 Ce code résume les identifiants de versions des mods sélectionnés. Vérifiez
@@ -96,7 +96,7 @@ Dépannage
 • Bibliothèque Steam — Choisissez dans « Dossiers » le répertoire contenant
   steamapps ou le sous-dossier steamapps\workshop\content\489630.
 • Article incomplet — Vérifiez les téléchargements Steam puis cliquez sur
-  « Vérifier ». L’outil vérifie la présence des 8 676 fichiers attendus pour
+  « Vérifier ». L’outil vérifie la présence des 10 250 fichiers attendus pour
   les douze articles de la bêta et un dossier Data non vide pour chaque mod tiers.
   Le contrôle des fichiers ne remplace pas un essai en jeu.
 • Deux dossiers Steam — Une variante du même article est présente dans deux

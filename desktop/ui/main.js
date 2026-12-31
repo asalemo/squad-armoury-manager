@@ -58,7 +58,7 @@ function render(){
  $('clashes').append(el('p',t('conflicts')+' · '+plan.conflicts.length));
  for(const [path,mods]of plan.conflicts)$('clashes').append(details(path,mods))
  }
- text('bottom',plan?.extras.length?t('extras')+' · '+plan.extras.length:plan?.signature||'Squad Armoury  •  Wildlands T74')
+ text('bottom',plan?.extras.length?t('extras')+' · '+plan.extras.length:plan?.signature||'Squad Armoury Manager')
 }
 async function scan(deep=false){
  const i={...input(),deep};reset();

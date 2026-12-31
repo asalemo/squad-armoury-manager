@@ -17,7 +17,7 @@ fn bad_configs() {
 #[test]
 fn catalog() {
     let mut a = catalog::parse(catalog::EMBED).unwrap();
-    assert_eq!(a.iter().map(|m| m.files.len()).sum::<usize>(), 8676);
+    assert_eq!(a.iter().map(|m| m.files.len()).sum::<usize>(), 10250);
     assert_eq!(
         a.iter()
             .flat_map(|m| m.files.values())
@@ -151,12 +151,7 @@ fn release_files() {
         if m.files.is_empty() {
             continue;
         }
-        let origin = match m.code.as_str() {
-            "00" | "01" | "02" | "03" | "10-Auxilia" | "11-Legacies" => "steam_turn68",
-            "07" => "steam_turn98",
-            "12-Wildlands" => "steam_turn74",
-            _ => "steam_hf11",
-        };
+        let origin = "steam_turn100";
         let src = source
             .join(origin)
             .join("Articles")

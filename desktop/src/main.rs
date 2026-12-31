@@ -114,7 +114,7 @@ fn main() {
             assert!(context.assets().get(&name.into()).is_some(), "{name}");
         }
         let cat = catalog::parse(catalog::EMBED).expect("catalog");
-        assert!(cat.iter().map(|m| m.files.len()).sum::<usize>() == 8676);
+        assert!(cat.iter().map(|m| m.files.len()).sum::<usize>() == 10250);
         println!("2.0.1 OK {}", cat.len());
         return;
     }
