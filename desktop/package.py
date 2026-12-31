@@ -34,9 +34,11 @@ with tempfile.TemporaryDirectory(dir=folder) as temp:
         shutil.copy2(f,root/f.name)
     if target=='macos':
         for item in (root/binary.name,root/lib):
-            subprocess.run(['lipo','-verify_arch',platform.machine(),str(item)],check=True)
+            subprocess.run(['lipo',str(item),'-verify_arch',platform.machine()],check=True)
         subprocess.run(['codesign','--force','--sign','-',str(root/lib)],check=True)
         subprocess.run(['codesign','--force','--sign','-',str(root/binary.name)],check=True)
+        for item in (root/binary.name,root/lib):
+            subprocess.run(['codesign','--verify','--strict',str(item)],check=True)
     subprocess.run([str(root/binary.name),'--self-check'],cwd=root,check=True,timeout=35)
     archive=folder/(name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
