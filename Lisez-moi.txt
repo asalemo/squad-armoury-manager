@@ -96,7 +96,7 @@ Dépannage
 • Bibliothèque Steam — Choisissez dans « Dossiers » le répertoire contenant
   steamapps ou le sous-dossier steamapps\workshop\content\489630.
 • Article incomplet — Vérifiez les téléchargements Steam puis cliquez sur
-  « Vérifier ». L’outil vérifie la présence des 8 655 fichiers attendus pour
+  « Vérifier ». L’outil vérifie la présence des 8 676 fichiers attendus pour
   les douze articles de la bêta et un dossier Data non vide pour chaque mod tiers.
   Le contrôle des fichiers ne remplace pas un essai en jeu.
 • Deux dossiers Steam — Une variante du même article est présente dans deux

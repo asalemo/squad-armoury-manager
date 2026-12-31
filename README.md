@@ -4,7 +4,7 @@
 
 [SHA-256](https://github.com/asalemo/squad-armoury-manager/releases/download/v2.0.0/SHA256-all.txt) · [Previous version 1.3.4](https://github.com/asalemo/squad-armoury-manager/releases/tag/v1.3.4)
 
-This optional tool checks Steam Workshop downloads and corrects mod load order for Gladius. Version 2.0 brings a Rust and Tauri desktop app, ten languages, custom profiles and multiplayer version codes. The T74 catalogue covers 8,655 files, including all 417 Wildlands files. The Manager is public. Both Steam collections remain friends-only.
+This optional tool checks Steam Workshop downloads and corrects mod load order for Gladius. Version 2.0 brings a Rust and Tauri desktop app, ten languages, custom profiles and multiplayer version codes. The T98 catalogue covers 8,676 files, including all 417 Wildlands files. In 2.0.0, use Settings → Refresh catalogue to get Visuals T98. The portable ZIP needs manual app upgrades. The Manager is public. Both Steam collections remain friends-only.
 
 Extract the entire ZIP outside Mods. Keep the Steam library beside the executable.
 
@@ -25,7 +25,7 @@ Application updates are manual. [Build instructions](desktop/README.md) · [Lega
 
 [Empreintes SHA-256](https://github.com/asalemo/squad-armoury-manager/releases/download/v2.0.0/SHA256-all.txt) · [Version précédente 1.3.4](https://github.com/asalemo/squad-armoury-manager/releases/tag/v1.3.4)
 
-Le Manager vérifie les téléchargements Steam et corrige l’ordre des mods de Gladius. La version 2.0 en Rust et Tauri propose dix langues, des profils personnalisés et un code de comparaison pour le multijoueur. Le catalogue T74 couvre 8 655 fichiers, dont les 417 fichiers de Wildlands. Le Manager est public. Les deux collections Steam restent réservées aux amis.
+Le Manager vérifie les téléchargements Steam et corrige l’ordre des mods de Gladius. La version 2.0 en Rust et Tauri propose dix langues, des profils personnalisés et un code de comparaison pour le multijoueur. Le catalogue T98 couvre 8 676 fichiers, dont les 417 fichiers de Wildlands. Dans la version 2.0.0, choisissez Réglages → Actualiser le catalogue pour obtenir Visuals T98. La version portable nécessite une mise à jour manuelle de l’application. Le Manager est public. Les deux collections Steam restent réservées aux amis.
 
 Extrais le ZIP hors de Mods. Garde la bibliothèque Steam à côté du programme.
 
