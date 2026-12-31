@@ -92,26 +92,37 @@ async function init(retry=false){
  const saved=JSON.parse(storage.paths||'null');
  $('config').value=(!retry&&saved?.config)||(info.paths.configs.length===1?info.paths.configs[0]:'');
  $('roots').value=(retry||!saved?info.paths.roots:saved.roots).join('\n');
- $('auto').checked=storage.auto==='1';reset();
- if(!retry&&$('auto').checked) return refresh();
+ $('auto').checked=storage.auto==='1'||(signed&&storage.auto===undefined);
+ reset();
+ if(!retry&&$('auto').checked) return startupUpdates();
 }
 async function refresh(){
  const changed=await api('catalog');items=(await api('init')).items;reset();
- if(signed)return upgrade();
  return t(changed?'saved':'ok')
+}
+async function startupUpdates(){
+ // A failed catalogue request must not suppress a signed application update.
+ let result;
+ try{result=await refresh()}catch(e){result=t('failed')+' · '+t('catalog')}
+ if(!signed)return result;
+ try{const message=await upgrade();if(message&&message!==t("ok"))return message}catch(e){return result+' · '+t('upgrade')+' · '+t('failed')}
+ return result
 }
 async function upgrade(){
  if(!signed)return t('signed');
  const version=await invoke('update',{version:''});
  if(!version)return t('ok');
- promptBox(t('upgrade'),version,async()=>t(await invoke('update',{version})))
+ const install=async()=>t(await invoke('update',{version}));
+ promptBox(t('upgrade'),version,install)
 }
 for(const k of tabs){const b=el('button','');b.id='nav'+k;b.onclick=()=>tab(k);$('tabs').append(b)}
 options('lang',Object.entries(languages));if(!languages[lang])lang='en';$('lang').value=lang;
 $('lang').onchange=()=>{lang=storage.lang=val('lang');locale();profilesMenu(val('profile'));text('msg','');render()};
 $('profile').onchange=()=>{storage.profile=val('profile');reset()};
 $('config').oninput=$('roots').oninput=reset;$('peer').oninput=compare;$('filter').oninput=render;
-$('auto').onchange=()=>storage.auto=$('auto').checked?'1':'0';
+$('auto').onchange=()=>{
+ storage.auto=$('auto').checked?'1':'0';
+};
 $('edit').onclick=editor;
 const actions={
  scan:()=>scan(),deep:()=>scan(true),audit:()=>scan(true),live:online,

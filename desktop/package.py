@@ -23,6 +23,8 @@ def build():
                 binary=Path(m['executable'])
     if process.returncode or not binary or not runtime or not runtime.is_file():sys.exit('Build or Steam runtime missing')
     return binary,runtime
+# The portable archive cannot be replaced by an installer.
+public_key = os.environ.pop('SA_UPDATE_KEY', '').strip()
 binary,runtime=build()
 folder=Path('target')/'distribution'
 folder.mkdir(exist_ok=True,parents=True)
@@ -55,7 +57,8 @@ if args.bundle:
     if target=='macos':bundle['macOS']={'frameworks':[dest.as_posix()]}
     elif target=='windows':bundle['resources']={dest.as_posix():lib}
     else:bundle['linux']={'deb':{'files':{'/usr/lib/'+lib:dest.as_posix()}},'appimage':{'files':{'usr/lib/'+lib:dest.as_posix()}}}
-    if os.environ.get('SA_UPDATE_KEY'):
+    if public_key:
+        os.environ['SA_UPDATE_KEY'] = public_key
         assert os.environ.get('TAURI_SIGNING_PRIVATE_KEY')
         bundle['createUpdaterArtifacts']=True
     subprocess.run(['cargo','tauri','build','--config',json.dumps({'bundle':bundle}),'--ci'],check=True)
