@@ -1,8 +1,14 @@
-# Squad Armoury Manager 2.0
+# Squad Armoury Manager 2.0.1
 
 ## Français
 
-Version 2.0.0 pour Windows, Linux et macOS avec le catalogue Wildlands T74 du Manager 1.3.4. Linux x64 nécessite GTK 3 et WebKitGTK 4.1. Sur Mac, choisir arm64 pour Apple Silicon ou x86_64 pour Intel. Les exécutables Mac ne sont pas notariés. La présence du Manager ne garantit pas la disponibilité de Gladius pour macOS. Les chemins Windows des préfixes Proton restent protégés contre une réécriture en chemins Unix. Décompresser le dossier complet et garder la bibliothèque Steam à côté du programme. Sous Windows x64, WebView2 doit être présent. L’exécutable Windows est non signé. Il ne faut rien installer dans les dossiers du jeu.
+Installez la 2.0.1 une fois pour remplacer le ZIP portable. Le Manager recherche les mises à jour sur GitHub au démarrage et demande confirmation avant chaque installation. Les vérifications se désactivent dans Réglages. Le téléchargement des mods Steam reste indépendant. Le catalogue Visuals T98 couvre les deux collections et 8 676 fichiers.
+
+- Windows x64 nécessite WebView2. Ouvrez le programme d’installation EXE.
+- Linux x64 nécessite GTK 3 et WebKitGTK 4.1. Placez l’AppImage dans un dossier accessible en écriture, rendez-la exécutable avec <code>chmod +x Manager-Linux-x64.AppImage</code> et ouvrez-la.
+- Sous macOS, vérifiez le processeur dans « À propos de ce Mac ». Ouvrez le DMG, glissez l’application dans Applications puis ouvrez la copie installée.
+
+Chaque téléchargement dispose d’une signature Tauri séparée. Le Manager vérifie le fichier et sa version avec la clé publique intégrée. Faute de certificat Authenticode, Windows peut afficher « Éditeur inconnu ». Sur Mac, la signature est ad hoc, sans Developer ID ni notarisation. Gatekeeper peut bloquer l’ouverture de l’application.
 
 1. Choisir Officielle (14) ou Étendue (29) et cliquer sur Vérifier l’ordre. Si nécessaire, sélectionner Configuration/Gladius.xml et les dossiers steamapps/workshop/content/489630 dans Réglages. Chaque ligne doit désigner une bibliothèque différente. Les dossiers ne sont mémorisés que sur demande.
 2. Vérifier les fichiers compare les empreintes des douze modules du projet. Les autres mods sont contrôlés par leur dossier Data et leur version Steam. Diagnostic indique les chemins qui se chevauchent dans l’ordre proposé. Un remplacement peut être intentionnel. Les fichiers .patch et .ext ne sont pas analysés sémantiquement. Les alertes des journaux restent sur la machine.
@@ -10,13 +16,21 @@ Version 2.0.0 pour Windows, Linux et macOS avec le catalogue Wildlands T74 du Ma
 4. Appliquer l’ordre affiche les modifications pour confirmation. Les copies locales gérées et les articles de la collection non retenus sont désactivés. Les mods tiers hors catalogue conservent leur état. Une sauvegarde de Gladius.xml précède toute écriture dans SquadArmoury-Backups/ModOrder. Restaurer ne reprend que les deux listes de mods.
 5. Pour le multijoueur, appliquer l’ordre et vérifier les fichiers sur chaque poste avant de comparer les codes. Le code reprend les identifiants et manifestes Steam dans l’ordre cible. Les mods supplémentaires empêchent son affichage. Un même code ne garantit pas une partie sans désynchronisation.
 6. Profil personnalisé conserve la base officielle et permet de choisir les ajouts de la collection étendue. Compat 17 exige tous les ajouts. Les profils et la langue sont enregistrés dans le stockage local du Manager.
-7. Actualiser le catalogue récupère le fichier public du dépôt via HTTPS. La vérification automatique au démarrage est facultative. Le programme Windows fourni ici utilise les mises à jour manuelles de l’application. La mise à jour intégrée nécessite une compilation avec clé publique et des paquets signés.
+7. Actualiser le catalogue récupère les informations des mods via HTTPS. La vérification de l’application est indépendante. La version installable demande confirmation avant chaque mise à jour. La version portable reste manuelle.
 
 La détection Linux vise la version native et Steam Deck en mode bureau. Pour un jeu exécuté dans Proton, ne pas appliquer un profil natif à un fichier de configuration utilisant des chemins Windows. Utiliser le Manager Windows dans le même environnement. Aucune validation en jeu n’a été effectuée.
 
 ## English
 
-Extract all files together. Keep the Steam runtime alongside the application. On Linux and macOS run `./squad-armoury-manager` from the extracted directory. Linux requires GTK 3 and WebKitGTK 4.1. Mac binaries are not notarized. Close Gladius before using Steam, applying changes or restoring a backup. Choose Official or Extended, check the order, then verify the files. Review each proposed change before confirming. Settings accepts absolute configuration and Workshop paths. Restoring a backup only restores mod lists. Online checks contact the signed-in Steam client, which may display a game status. Recheck after downloads finish. No subscriptions are changed. Catalogue refresh is optional. This portable build uses manual application updates.
+Install 2.0.1 once to switch from the portable ZIP. The Manager checks GitHub at startup and asks before installing an update. You can turn off checks in Settings. Steam mod downloads remain separate. This release includes the Visuals T98 catalogue for both collections (8,676 files).
+
+- Windows x64 requires WebView2. Open the setup EXE.
+- Linux x64 requires GTK 3 and WebKitGTK 4.1. Save the AppImage in a writable folder, mark it executable with <code>chmod +x Manager-Linux-x64.AppImage</code> and open it.
+- On macOS, choose your processor under About This Mac. Open the DMG, drag the app into Applications and run the installed copy.
+
+Each package has a detached Tauri signature. The updater verifies the file and version against the embedded public key. Windows may show an unknown publisher warning because there is no Authenticode certificate. Mac builds are ad hoc signed, without Developer ID or notarization. Gatekeeper may block opening the app. No security settings need to be changed by the Manager.
+
+Close Gladius before using Steam, applying changes or restoring a backup. Choose Official or Extended, check the order, then verify the files. Review each proposed change before confirming. Settings accepts absolute configuration and Workshop paths. Restoring a backup only restores mod lists. Online checks contact the signed-in Steam client, which may display a game status. Recheck after downloads finish. No subscriptions are changed. Catalogue refresh is optional.
 
 ## Build and verification
 
@@ -26,7 +40,7 @@ Run from the desktop directory with the parent build/catalogue.gz present. Use a
 - cargo clippy --locked --all-targets -- -D warnings
 - node tests/ui.cjs with Playwright available and Chromium installed. CHROMIUM_PATH can override the browser path. Uses an ephemeral loopback server and a mocked IPC bridge.
 - python package.py produces a native ZIP in target/distribution, resolves the Steam runtime from Cargo build messages and runs --self-check inside a disposable staging directory. This check reads embedded assets and catalogue only.
-- python package.py --bundle additionally invokes cargo-tauri 2 on the native host. Windows targets NSIS, Linux targets deb and AppImage, macOS targets app and dmg. Apple signing and notarization are separate release steps. Validate the Steam runtime and its redistribution terms before public distribution.
-- To enable integrated app updates, supply SA_UPDATE_KEY with the Tauri public key at compile time. Supply TAURI_SIGNING_PRIVATE_KEY only to the release builder. Publish signed assets and latest.json with the platform URLs, signatures and version in a future GitHub release. Never commit the private key. For signed installer builds, startup checks default to on. Installation always requires confirmation, including after a startup check. Run node tests/updates.cjs to check these flows with a simulated release.
+- The release workflow uses python installers.py on each native host. It checks the public key in update.pub against tauri.conf.json and embeds that key. The signing key stays outside the repository and CI. The artifacts from CI are unsigned until the release maintainer signs them locally.
+- Sign the Windows installer, Linux AppImage, Mac DMGs and both Mac .app.tar.gz archives using Tauri CLI signer sign with --app-version matching the release. Publish each .sig file and latest.json with the four updater URLs, signatures and version. Mac updates use .app.tar.gz. Startup checks default to on. Every installation requires confirmation. Run node tests/updates.cjs to simulate the confirmation flow.
 - The catalogue source is build/catalogue.gz on the main branch of asalemo/squad-armoury-manager. Refresh accepts the same item identities and nondecreasing revision dates. A change to collection membership requires a new application build.
 - To add a language, append its BCP 47 code and native label to languages in ui/more.js, add a final translation column to each row and rerun the UI tests. Missing translations fall back to English. Steam titles, raw log text and native error messages keep their original language.
