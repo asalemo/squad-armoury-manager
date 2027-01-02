@@ -4,7 +4,33 @@ Install 2.0.3 for RC Franc. The previous 2.0.2 can update at startup after confi
 
 Utilisez la 2.0.3 pour la RC Franc. La 2.0.2 propose la mise à jour au démarrage après confirmation.
 
-Mods/Installed · 12 → 08 → 05 → 04 → 03 → 02 → 01 → 00 → 11 → 10 → 07 → 13 → 14 → 15 → 16 → 17 Deployment → 18 → 19 → 20
+Module numbers identify content. Use the Manager priority below for both profiles.
+
+Les numéros identifient le contenu. Les deux profils utilisent la priorité du Manager ci-dessous.
+
+Mods/Installed · 09 → 18 → 06 → 05 → 04 → 03 → 02 → 01 → 08 → 07 → 17 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 19
+
+| Module | Workshop |
+| --- | --- |
+| 01 Core | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864712790) |
+| 02 Wargear | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864713233) |
+| 03 Vanguard | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864713343) |
+| 04 Adaptations | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864713481) |
+| 05 Heroes | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864713614) |
+| 06 Bastions | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864713707) |
+| 07 Auxilia | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865827933) |
+| 08 Legacies | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865828071) |
+| 09 Wildlands | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865828209) |
+| 10 Worlds | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868622966) |
+| 11 Logistics | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623045) |
+| 12 Veterancy | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623140) |
+| 13 Relics | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623253) |
+| 14 Deployment | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623353) |
+| 15 Engineering | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623455) |
+| 16 Heraldry | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623557) |
+| 17 Visuals | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864713809) |
+| 18 Interface | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864714066) |
+| 19 Integration | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3868623641) |
 
 Extended / Étendue · + Echoes of the Past Battles → Too Many Voices
 
