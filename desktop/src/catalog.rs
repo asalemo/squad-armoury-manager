@@ -50,19 +50,30 @@ pub fn parse(b: &[u8]) -> Result<Vec<Item>> {
                 local: v[3].into(),
                 date: v[4].parse()?,
                 manifest: v[5].into(),
-                base: v[1] != "17-Amis"
-                    && (v[3] != "-" || matches!(v[0], "2988658895" | "2988659037" | "2983861458")),
+                base: v[1] != "external",
                 ..Default::default()
             });
         }
     }
     ensure!(
-        out.len() == 29 && out.iter().filter(|x| x.base).count() == 14,
+        out.len() == 21
+            && out.iter().filter(|x| x.base).count() == 19
+            && out
+                .iter()
+                .map(|x| &x.id)
+                .collect::<std::collections::BTreeSet<_>>()
+                .len()
+                == out.len()
+            && out
+                .iter()
+                .filter(|m| !m.base)
+                .all(|m| matches!(m.id.as_str(), "2687318191" | "1918454158")),
         "catalog"
     );
     Ok(out)
 }
 pub fn newer(old: &[Item], new: &[Item]) -> Result<()> {
+    ensure!(old.len() == new.len(), "catalog");
     for (a, b) in old.iter().zip(new) {
         ensure!(
             a.id == b.id
@@ -114,9 +125,7 @@ pub fn refresh() -> Result<bool> {
 pub fn select<'a>(all: &'a [Item], ids: &[String]) -> Result<Vec<&'a Item>> {
     let list: Vec<_> = all.iter().filter(|m| ids.contains(&m.id)).collect();
     ensure!(
-        list.len() == ids.len()
-            && list.iter().filter(|m| m.base).count() == 14
-            && (!list.iter().any(|m| m.code == "17-Amis") || list.len() == all.len()),
+        list.len() == ids.len() && list.iter().filter(|m| m.base).count() == 19,
         "profile"
     );
     Ok(list)

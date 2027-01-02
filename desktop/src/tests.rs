@@ -17,20 +17,20 @@ fn bad_configs() {
 #[test]
 fn catalog() {
     let mut a = catalog::parse(catalog::EMBED).unwrap();
-    assert_eq!(a.iter().map(|m| m.files.len()).sum::<usize>(), 10250);
+    assert_eq!(a.iter().map(|m| m.files.len()).sum::<usize>(), 13829);
     assert_eq!(
         a.iter()
             .flat_map(|m| m.files.values())
             .filter(|v| v.1)
             .count(),
-        728
+        618
     );
     let b = catalog::parse(catalog::EMBED).unwrap();
     catalog::newer(&b, &a).unwrap();
     a[0].date -= 1;
     assert!(catalog::newer(&b, &a).is_err());
     let mut ids: Vec<_> = b.iter().filter(|m| m.base).map(|m| m.id.clone()).collect();
-    assert_eq!(catalog::select(&b, &ids).unwrap().len(), 14);
+    assert_eq!(catalog::select(&b, &ids).unwrap().len(), 19);
     ids.push(b[0].id.clone());
     assert!(catalog::select(&b, &ids).is_err());
 }
@@ -151,7 +151,7 @@ fn release_files() {
         if m.files.is_empty() {
             continue;
         }
-        let origin = "steam_turn100";
+        let origin = "SteamFranc";
         let src = source
             .join(origin)
             .join("Articles")
@@ -166,10 +166,10 @@ fn release_files() {
             files += 1;
         }
     }
-    for count in [29, 14] {
+    for count in [21, 19] {
         i.ids = items
             .iter()
-            .filter(|m| count == 29 || m.base)
+            .filter(|m| count == 21 || m.base)
             .map(|m| m.id.clone())
             .collect();
         let p = plan::scan(&i, &items).unwrap();

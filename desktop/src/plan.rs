@@ -148,9 +148,30 @@ pub fn scan(input: &Input, all: &[Item]) -> Result<Plan> {
         if path
             .parent()
             .is_some_and(|p| p.ends_with("workshop/content/489630"))
-            && all
+            && (all
                 .iter()
                 .any(|m| path.file_name() == Some(std::ffi::OsStr::new(&m.id)))
+                || path.file_name().and_then(|v| v.to_str()).is_some_and(|id| {
+                    [
+                        "3864714146",
+                        "2151033716",
+                        "2571507843",
+                        "2930131196",
+                        "2417954545",
+                        "2608754953",
+                        "2948573618",
+                        "2510489637",
+                        "2776994696",
+                        "2988658895",
+                        "2988659037",
+                        "2983861458",
+                        "2126041761",
+                        "2615628831",
+                        "2626455568",
+                        "2626456161",
+                    ]
+                    .contains(&id)
+                }))
         {
             managed.insert(key(s));
         }

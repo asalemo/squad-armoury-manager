@@ -105,7 +105,7 @@ async fn update(app: tauri::AppHandle, version: String) -> Result<String, String
 }
 #[tauri::command]
 fn smoke_done(app: tauri::AppHandle, count: usize) {
-    app.exit(if count == 14 { 0 } else { 2 });
+    app.exit(if count == 19 { 0 } else { 2 });
 }
 fn main() {
     let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();

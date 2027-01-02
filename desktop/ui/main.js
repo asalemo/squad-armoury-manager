@@ -15,7 +15,7 @@ function locale(){
 }
 function selected(){let p=profiles[Number(val('profile'))];return items.filter(m=>m.base||val('profile')==='extended'||p?.ids.includes(m.id))}
 function profilesMenu(key){
- options('profile',[['official',t('official')+' · 14'],['extended',t('extended')+' · 29'],...profiles.map((p,i)=>[i,p.name+' · '+p.ids.length])]);
+ options('profile',[['official',t('official')+' · '+items.filter(m=>m.base).length],['extended',t('extended')+' · '+items.length],...profiles.map((p,i)=>[i,p.name+' · '+p.ids.length])]);
  $('profile').value=key;if(!val('profile'))$('profile').value='official';
 }
 function input(){return {config:val('config').trim(),roots:val('roots').split('\n').map(s=>s.trim()).filter(Boolean),ids:selected().map(m=>m.id),deep:!!plan?.deep,token:plan?.token||''}}
@@ -74,7 +74,7 @@ function editor(){
  name.value=p?.name||'';name.required=true;name.maxLength=42;name.placeholder=t('profile');box.append(name);
  const checks=[];for(const m of items){
  const label=el('label',''),c=el('input','');c.type='checkbox';c.checked=selected().includes(m);c.disabled=m.base;
- c.onchange=()=>{if(m.code==='17-Amis'&&c.checked)checks.forEach(x=>x.checked=true);if(!c.checked)checks[0].checked=false};
+
  checks.push(c);label.append(c,' '+m.title);box.append(label)}
  if(p){const del=el('button',t('remove'));del.type='button';del.onclick=()=>{$('modal').close();promptBox(t('remove'),p.name,()=>{profiles.splice(profiles.indexOf(p),1);saveProfiles('official')})};box.append(del)}
  promptBox(t('edit'),box,()=>{
