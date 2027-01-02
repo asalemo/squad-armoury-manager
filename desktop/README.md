@@ -1,8 +1,8 @@
 # RC Franc · 19 / 21
 
-Install 2.0.2 for RC Franc. The previous 2.0.1 can update at startup after confirmation.
+Install 2.0.3 for RC Franc. The previous 2.0.2 can update at startup after confirmation.
 
-Utilisez la 2.0.2 pour la RC Franc. La 2.0.1 propose la mise à jour au démarrage après confirmation.
+Utilisez la 2.0.3 pour la RC Franc. La 2.0.2 propose la mise à jour au démarrage après confirmation.
 
 Mods/Installed · 12 → 08 → 05 → 04 → 03 → 02 → 01 → 00 → 11 → 10 → 07 → 13 → 14 → 15 → 16 → 17 Deployment → 18 → 19 → 20
 
@@ -10,11 +10,11 @@ Extended / Étendue · + Echoes of the Past Battles → Too Many Voices
 
 Disable / Désactiver · Compat 17, Invasive Wildlife and replaced mods / et les mods remplacés.
 
-# Squad Armoury Manager 2.0.2
+# Squad Armoury Manager 2.0.3
 
 ## Français
 
-Installez la 2.0.2 une fois pour remplacer le ZIP portable. Le Manager recherche les mises à jour sur GitHub au démarrage et demande confirmation avant chaque installation. Les vérifications se désactivent dans Réglages. Le téléchargement des mods Steam reste indépendant. La RC exige la version 19/21.
+Installez la 2.0.3 une fois pour remplacer le ZIP portable. Le Manager recherche les mises à jour sur GitHub au démarrage et demande confirmation avant chaque installation. Les vérifications se désactivent dans Réglages. Le téléchargement des mods Steam reste indépendant. La RC exige la version 19/21.
 
 - Windows x64 nécessite WebView2. Ouvrez le programme d’installation EXE.
 - Linux x64 nécessite GTK 3 et WebKitGTK 4.1. Placez l’AppImage dans un dossier accessible en écriture, rendez-la exécutable avec <code>chmod +x Manager-Linux-x64.AppImage</code> et ouvrez-la.
@@ -34,7 +34,7 @@ La détection Linux vise la version native et Steam Deck en mode bureau. Pour un
 
 ## English
 
-Install 2.0.2 once to switch from the portable ZIP. The Manager checks GitHub at startup and asks before installing an update. You can turn off checks in Settings. Steam mod downloads remain separate. The RC requires the 19/21 build.
+Install 2.0.3 once to switch from the portable ZIP. The Manager checks GitHub at startup and asks before installing an update. You can turn off checks in Settings. Steam mod downloads remain separate. The RC requires the 19/21 build.
 
 - Windows x64 requires WebView2. Open the setup EXE.
 - Linux x64 requires GTK 3 and WebKitGTK 4.1. Save the AppImage in a writable folder, mark it executable with <code>chmod +x Manager-Linux-x64.AppImage</code> and open it.

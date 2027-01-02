@@ -1,7 +1,7 @@
 {
   "productName": "Squad Armoury Manager",
   "identifier": "io.github.asalemo.squadarmoury",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "build": {
     "frontendDist": "ui"
   },

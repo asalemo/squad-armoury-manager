@@ -2,10 +2,14 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Squad Armoury Manager</title>
 <link rel="stylesheet" href="style.css">
 <body>
-<header><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 4H40L36 10H6ZM6 14H36V22L21 38L6 22ZM13 19L21 28L29 19Z"/></svg><strong>Squad Armoury</strong><small>Manager 2.0</small><select id="lang" aria-label="Language"></select></header>
+<header><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 4H40L36 10H6ZM6 14H36V22L21 38L6 22ZM13 19L21 28L29 19Z"/></svg><strong>Squad Armoury</strong><small id="appVersion">Manager</small><select id="lang" aria-label="Language"></select></header>
 <nav id="tabs"></nav>
 <main>
 <div id="msg" role="status" aria-live="polite"></div>
+<div id="checking" hidden>
+ <div class="checkline"><strong id="checkModule"></strong><span id="checkCount"></span></div>
+ <progress id="checkBar" max="1" aria-labelledby="checkModule checkCount"></progress>
+</div>
 <section id="mods">
 <div class="line"><select id="profile" data-label="profile"></select><button id="edit" data-t="edit"></button><button id="link">Steam Workshop ↗</button><button class="primary" id="scan" data-t="scan"></button></div>
 <div class="line"><strong id="summary"></strong><input id="filter" type="search" data-label="filter"></div>

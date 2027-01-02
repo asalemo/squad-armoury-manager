@@ -19,7 +19,31 @@ function profilesMenu(key){
  $('profile').value=key;if(!val('profile'))$('profile').value='official';
 }
 function input(){return {config:val('config').trim(),roots:val('roots').split('\n').map(s=>s.trim()).filter(Boolean),ids:selected().map(m=>m.id),deep:!!plan?.deep,token:plan?.token||''}}
-function api(op,i={}){return invoke('action',{op,input:i})}
+function showCheck(p){
+ const bar=$('checkBar');
+ if(p.finishing){
+  bar.removeAttribute('value');text('checkModule',t('working'));text('checkCount','');return
+ }
+ const {index,modules,title,done,total}=p;
+ text('checkModule',(index+1)+' / '+modules+' · '+title);
+ const n=x=>x.toLocaleString(lang);
+ if(total){
+  bar.value=(index+done/total)/modules;
+  text('checkCount',t('checked')+' · '+n(done)+' / '+n(total))
+ }else{
+  bar.value=index/modules;
+  text('checkCount',t('inventory')+' · '+n(done))
+ }
+}
+async function api(op,i={}){
+ if(!['scan','apply','live','download'].includes(op))return invoke('action',{op,input:i,progress:new window.__TAURI__.core.Channel()});
+ const progress=new window.__TAURI__.core.Channel();
+ let active=true;
+ progress.onmessage=p=>{if(active)showCheck(p)};
+ showCheck({finishing:true});$('checking').hidden=false;
+ try{return await invoke('action',{op,input:i,progress})}
+ finally{active=false;$('checking').hidden=true}
+}
 async function run(fn){
  if(busy)return;busy=true;text('msg',t('working'));$('msg').className='busy';
  document.querySelectorAll('section,nav,header').forEach(x=>x.inert=true);
@@ -86,6 +110,7 @@ function editor(){
 function saveProfiles(key){storage.profiles=JSON.stringify(profiles);profilesMenu(key);$('profile').onchange()}
 async function init(retry=false){
  const info=await api('init');items=info.items;signed=info.signed;
+ if(info.version)text('appVersion','Manager '+info.version);
  if(info.smoke){profilesMenu('official');render();return invoke('smoke_done',{count:$('rows').children.length})}
  profilesMenu(storage.profile||'official');
  options('configs',info.paths.configs.map(x=>[x,x]));

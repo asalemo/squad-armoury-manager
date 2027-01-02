@@ -25,7 +25,7 @@ fn hash(b: &[u8]) -> String {
     format!("{:x}", Sha256::digest(b))
 }
 static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-fn exec(op: &str, i: Input) -> Result<Value> {
+fn exec(op: &str, i: Input, progress: tauri::ipc::Channel<Value>) -> Result<Value> {
     let _guard = LOCK.try_lock().map_err(|_| anyhow!("busy"))?;
     if std::env::args().nth(1).as_deref() == Some("--ui-check") {
         ensure!(op == "init", "smoke");
@@ -36,7 +36,7 @@ fn exec(op: &str, i: Input) -> Result<Value> {
     match op {
         "init" => {
             return Ok(
-                json!({"items":catalog::load()?,"paths":detect::detect()?,"signed":option_env!("SA_UPDATE_KEY").is_some()}),
+                json!({"version":env!("CARGO_PKG_VERSION"),"items":catalog::load()?,"paths":detect::detect()?,"signed":option_env!("SA_UPDATE_KEY").is_some()}),
             )
         }
         "catalog" => return Ok(json!(catalog::refresh()?)),
@@ -52,7 +52,9 @@ fn exec(op: &str, i: Input) -> Result<Value> {
         }
         _ => {}
     }
-    let p = plan::scan(&i, &catalog::load()?)?;
+    let p = plan::scan_progress(&i, &catalog::load()?, |event| {
+        let _ = progress.send(event);
+    })?;
     match op {
         "scan" => Ok(serde_json::to_value(p)?),
         "apply" => {
@@ -69,10 +71,16 @@ fn exec(op: &str, i: Input) -> Result<Value> {
     }
 }
 #[tauri::command]
-async fn action(op: String, input: Input) -> Result<Value, String> {
-    tauri::async_runtime::spawn_blocking(move || exec(&op, input).map_err(|e| e.to_string()))
-        .await
-        .map_err(|e| e.to_string())?
+async fn action(
+    op: String,
+    input: Input,
+    progress: tauri::ipc::Channel<Value>,
+) -> Result<Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        exec(&op, input, progress).map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 #[tauri::command]
 async fn update(app: tauri::AppHandle, version: String) -> Result<String, String> {
@@ -114,8 +122,8 @@ fn main() {
             assert!(context.assets().get(&name.into()).is_some(), "{name}");
         }
         let cat = catalog::parse(catalog::EMBED).expect("catalog");
-        assert!(cat.iter().map(|m| m.files.len()).sum::<usize>() == 13829);
-        println!("2.0.2 OK {}", cat.len());
+        assert!(cat.iter().map(|m| m.files.len()).sum::<usize>() == 13910);
+        println!("2.0.3 OK {}", cat.len());
         return;
     }
     if std::env::args().nth(1).as_deref() == Some("--ui-check") {

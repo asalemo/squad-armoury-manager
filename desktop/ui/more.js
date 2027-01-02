@@ -70,3 +70,6 @@ signed|Questa versione si aggiorna manualmente su GitHub.|Atualize esta versão 
 installed|Installato|Instalado|Zainstalowano|インストール済み`.split("\n")){
  const [key,...values]=row.split("|");strings[key].push(...values)
 }
+
+strings.inventory=['Files found','Fichiers trouvés','Gefundene Dateien','Archivos encontrados','Найдено файлов','已找到文件','File trovati','Arquivos encontrados','Znalezione pliki','検出ファイル'];
+strings.checked=['Files verified','Fichiers contrôlés','Geprüfte Dateien','Archivos verificados','Проверено файлов','已检查文件','File verificati','Arquivos verificados','Sprawdzone pliki','確認済みファイル'];

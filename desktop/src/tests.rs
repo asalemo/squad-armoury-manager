@@ -17,13 +17,13 @@ fn bad_configs() {
 #[test]
 fn catalog() {
     let mut a = catalog::parse(catalog::EMBED).unwrap();
-    assert_eq!(a.iter().map(|m| m.files.len()).sum::<usize>(), 13829);
+    assert_eq!(a.iter().map(|m| m.files.len()).sum::<usize>(), 13910);
     assert_eq!(
         a.iter()
             .flat_map(|m| m.files.values())
             .filter(|v| v.1)
             .count(),
-        618
+        629
     );
     let b = catalog::parse(catalog::EMBED).unwrap();
     catalog::newer(&b, &a).unwrap();
@@ -151,7 +151,12 @@ fn release_files() {
         if m.files.is_empty() {
             continue;
         }
-        let origin = "SteamFranc";
+        let origin = match m.code.as_str() {
+            "16-Relics" => "FrancHF1",
+            "08" | "05" | "04" | "01" | "00" => "SteamFranc",
+            _ if source.join("FrancHF2/Articles").join(&m.code).exists() => "FrancHF2",
+            _ => "SteamFranc",
+        };
         let src = source
             .join(origin)
             .join("Articles")
@@ -214,4 +219,27 @@ fn reject_paths_and_duplicates() {
     )
     .unwrap();
     assert!(catalog::parse(&zip.finish().unwrap()).is_err());
+}
+
+#[test]
+fn progress_counts_only_requested_hashes() {
+    let (_d, mut input, mut cat) = fixture();
+    for item in &mut cat {
+        write(&input.roots[0].join(&item.id).join("Data/B.xml"), "extra");
+        item.files.insert("B.xml".into(), (hash(b"extra"), false));
+    }
+    for deep in [false, true] {
+        input.deep = deep;
+        let mut events = Vec::new();
+        plan::scan_progress(&input, &cat, |event| events.push(event)).unwrap();
+        let count = if deep { 2 } else { 1 };
+        assert_eq!(
+            events
+                .iter()
+                .filter(|e| e["done"] == count && e["total"] == count)
+                .count(),
+            cat.len()
+        );
+        assert_eq!(events.last().unwrap()["finishing"], true);
+    }
 }

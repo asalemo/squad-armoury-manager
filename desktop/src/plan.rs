@@ -43,6 +43,7 @@ fn inspect(
     deep: bool,
     owners: &mut BTreeMap<String, Vec<String>>,
     name: &str,
+    mut report: impl FnMut(usize, usize),
 ) -> Result<String> {
     let data = path.join("Data");
     ensure!(data.is_dir(), "missing");
@@ -67,8 +68,12 @@ fn inspect(
             return Ok(rel);
         }
         found.insert(rel, f.into_path());
+        report(found.len(), 0);
     }
     ensure!(nonempty, "missing");
+    let total = m.files.values().filter(|v| deep || v.1).count();
+    let mut done = 0;
+    report(done, total);
     for (file, (sum, quick)) in &m.files {
         let Some(f) = found.remove(file) else {
             return Ok(file.clone());
@@ -76,6 +81,8 @@ fn inspect(
         if deep || *quick {
             let mut h = Sha256::new();
             std::io::copy(&mut fs::File::open(f)?, &mut h)?;
+            done += 1;
+            report(done, total);
             if format!("{:x}", h.finalize()) != *sum {
                 return Ok(file.clone());
             }
@@ -86,7 +93,11 @@ fn inspect(
     }
     Ok(String::new())
 }
+#[cfg(test)]
 pub fn scan(input: &Input, all: &[Item]) -> Result<Plan> {
+    scan_progress(input, all, |_| {})
+}
+pub fn scan_progress(input: &Input, all: &[Item], mut send: impl FnMut(Value)) -> Result<Plan> {
     let cfg = config::validate(&input.config)?;
     let selected = catalog::select(all, &input.ids)?;
     let mut roots = BTreeSet::new();
@@ -192,7 +203,20 @@ pub fn scan(input: &Input, all: &[Item]) -> Result<Plan> {
     let mut rows = vec![];
     let mut target = vec![];
     let mut owners = BTreeMap::new();
-    for m in selected {
+    let modules = selected.len();
+    for (index, m) in selected.into_iter().enumerate() {
+        let mut last = std::time::Instant::now();
+        let mut phase = 0;
+        let mut report = |done: usize, total: usize| {
+            if done == 0 || phase != total || done == total || last.elapsed().as_millis() >= 100 {
+                send(
+                    json!({"index":index,"modules":modules,"title":m.title,"done":done,"total":total}),
+                );
+                phase = total;
+                last = std::time::Instant::now();
+            }
+        };
+        report(0, 0);
         let candidates: Vec<_> = roots
             .iter()
             .filter(|r| Path::new(r).join(&m.id).is_dir())
@@ -220,7 +244,7 @@ pub fn scan(input: &Input, all: &[Item]) -> Result<Plan> {
             row.manifest = id;
             row.date = t;
             row.status = status.into();
-            match inspect(&p, m, input.deep, &mut owners, &m.title) {
+            match inspect(&p, m, input.deep, &mut owners, &m.title, report) {
                 Ok(detail) if !detail.is_empty() => {
                     row.detail = detail;
                     if status == "ok" || input.deep && status == "newer" {
@@ -236,6 +260,7 @@ pub fn scan(input: &Input, all: &[Item]) -> Result<Plan> {
         }
         rows.push(row);
     }
+    send(json!({"finishing":true}));
     let chosen: BTreeSet<_> = target.iter().map(|s| key(s)).collect();
     let mut extras = vec![];
     let mut disable = vec![];
@@ -269,7 +294,14 @@ pub fn scan(input: &Input, all: &[Item]) -> Result<Plan> {
         } else if !disabled.contains(&k) {
             extras.push(s.clone());
             if input.deep && Path::new(&s).is_absolute() {
-                let _ = inspect(Path::new(&s), &Item::default(), true, &mut owners, &s);
+                let _ = inspect(
+                    Path::new(&s),
+                    &Item::default(),
+                    true,
+                    &mut owners,
+                    &s,
+                    |_, _| {},
+                );
             }
         }
         target.push(s);
